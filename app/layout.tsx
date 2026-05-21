@@ -1,12 +1,17 @@
 import type React from "react";
 import type { Metadata } from "next";
 import "./globals.css";
-import { Poppins } from "next/font/google";
+import { Inter, Fira_Sans } from "next/font/google";
 
-const poppins = Poppins({
+const inter = Inter({
   subsets: ["latin"],
-  weight: ["400", "600", "700"],
-  style: ["normal", "italic"],
+  variable: "--font-sans",
+});
+
+const firaSans = Fira_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-mono",
 });
 
 export const metadata: Metadata = {
@@ -21,9 +26,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="es">
+    <html lang="es" className={`${inter.variable} ${firaSans.variable} dark`}>
       <body
-        className={`${poppins.className} tracking-normal leading-relaxed text-base`}
+        className="font-sans antialiased bg-background text-foreground tracking-normal leading-relaxed text-base"
       >
         {children}
       </body>

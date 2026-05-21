@@ -9,29 +9,29 @@ export default function Languages() {
   return (
     <section
       id="languages"
-      className="bg-[#0a0a0f] pb-20 pt-4 scroll-mt-[10vh]"
+      className="bg-background pb-20 pt-4 scroll-mt-[10vh]"
     >
-      <div className="container mx-auto px-4">
-        <h3 className="text-3xl font-bold text-center mb-10 bg-gradient-to-r from-blue-500 to-purple-600 bg-clip-text text-transparent">
+      <div className="container mx-auto px-4 max-w-7xl">
+        <h3 className="text-3xl font-bold text-center mb-12 text-foreground font-sans tracking-tighter">
           Idiomas
         </h3>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
           {languages.map((lang) => (
             <div
               key={lang.name}
-              className="flex flex-col gap-4 p-8 bg-white/5 rounded-xl border border-transparent hover:border-purple-500/50 hover:bg-white/10 transition-all hover:scale-105"
+              className="flex flex-col gap-4 p-8 bg-card text-card-foreground border border-border/40 rounded transition-all duration-300 hover:bg-accent/50 hover:border-tertiary/30 hover:-translate-y-1 hover:shadow-lg hover:shadow-tertiary/5"
             >
-              <div className="flex justify-between items-end mb-2">
-                <h3 className="text-3xl font-bold text-white">{lang.name}</h3>
-                <span className="text-purple-400 font-semibold bg-purple-500/10 px-4 py-1.5 rounded-full text-sm">
+              <div className="flex justify-between items-center mb-2">
+                <h3 className="text-2xl font-bold text-foreground font-sans tracking-tight">{lang.name}</h3>
+                <span className="text-tertiary font-mono text-xs bg-tertiary/10 px-3 py-1 rounded">
                   {lang.level}
                 </span>
               </div>
               
-              <div className="w-full bg-gray-700/50 rounded-full h-3 mt-4 overflow-hidden">
+              <div className="w-full bg-muted rounded h-2.5 mt-4 overflow-hidden">
                 <div 
-                  className="bg-gradient-to-r from-blue-500 to-purple-600 h-full rounded-full transition-all duration-1000 ease-out" 
+                  className="bg-tertiary h-full rounded transition-all duration-1000 ease-out" 
                   style={{ width: `${lang.percentage}%` }}
                 ></div>
               </div>

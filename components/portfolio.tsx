@@ -47,75 +47,97 @@ export default function Portfolio() {
   return (
     <section
       id="portfolio"
-      className="bg-gradient-to-b from-[#0a0a0f] to-[#0f0a1f] min-h-screen scroll-mt-[10vh]"
+      className="bg-background min-h-screen scroll-mt-[10vh] py-20 flex items-center"
     >
-      <div className="container mx-auto px-4 py-16">
-        <h2 className="text-4xl md:text-5xl font-bold text-center mb-16 bg-gradient-to-r from-blue-500 to-purple-600 bg-clip-text text-transparent">
+      <div className="container mx-auto px-4 max-w-7xl">
+        <h2 className="text-4xl md:text-5xl font-bold text-center mb-20 text-foreground font-sans tracking-tighter">
           Portafolio
         </h2>
 
-        <div className="space-y-20">
-          {projects.map((project, index) => (
-            <article
-              key={project.number}
-              className={`grid md:grid-cols-2 gap-8 items-center ${
-                index % 2 === 1 ? "md:grid-flow-dense" : ""
-              }`}
-            >
-              <div
-                className={`space-y-4 ${
-                  index % 2 === 1 ? "md:col-start-2" : ""
+        <div className="space-y-24">
+          {projects.map((project, index) => {
+            // Split tech string by comma or newline to render individual chips
+            const techList = project.tech
+              ? project.tech
+                  .split(/[\n,]+/)
+                  .map((t) => t.trim())
+                  .filter((t) => t.length > 0)
+              : [];
+
+            return (
+              <article
+                key={project.number}
+                className={`grid md:grid-cols-2 gap-12 items-center ${
+                  index % 2 === 1 ? "md:grid-flow-dense" : ""
                 }`}
               >
-                <h3 className="text-purple-400 font-semibold text-lg">
-                  PROYECTO {project.number}
-                </h3>
-                <h3 className="text-2xl md:text-3xl font-bold text-white">
-                  {project.title}
-                </h3>
-                <p className="text-gray-300 leading-relaxed">
-                  {project.description}
-                </p>
-                {project.tech && (
-                  <p className="text-gray-400 text-sm leading-relaxed whitespace-pre-line">
-                    {project.tech}
+                <div
+                  className={`space-y-4 ${
+                    index % 2 === 1 ? "md:col-start-2" : ""
+                  }`}
+                >
+                  <h3 className="text-tertiary font-mono text-xs uppercase tracking-wider">
+                    PROYECTO 0{project.number}
+                  </h3>
+                  <h3 className="text-2xl md:text-3xl font-bold text-foreground font-sans tracking-tight">
+                    {project.title}
+                  </h3>
+                  <p className="text-muted-foreground leading-relaxed text-sm sm:text-base">
+                    {project.description}
                   </p>
-                )}
-                {project.link ? (
-                  <a
-                    href={project.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-purple-400 hover:text-purple-300 transition-colors font-semibold"
-                  >
-                    <ExternalLink size={20} />
-                    {project.link.includes("github.com")
-                      ? "GitHub"
-                      : "Visitar sitio"}
-                  </a>
-                ) : (
-                  ""
-                )}
+                  
+                  {techList.length > 0 && (
+                    <div className="flex flex-wrap gap-2 pt-2">
+                      {techList.map((tech) => (
+                        <span
+                          key={tech}
+                          className="font-mono text-[11px] text-tertiary bg-tertiary/10 px-2 py-0.5 rounded"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+                  )}
 
-                {project.empresa ? <p>Empresa: {project.empresa}</p> : ""}
-              </div>
-
-              <div
-                className={`${
-                  index % 2 === 1 ? "md:col-start-1 md:row-start-1" : ""
-                }`}
-              >
-                <div className="relative aspect-video rounded-2xl overflow-hidden  shadow-xl shadow-purple-500/30 hover:scale-105 transition-transform">
-                  <Image
-                    src={project.image || "/placeholder.svg"}
-                    alt={`Vista previa del proyecto ${project.title}`}
-                    fill
-                    className="object-contain"
-                  />
+                  <div className="pt-2 flex flex-col gap-2">
+                    {project.link && (
+                      <a
+                        href={project.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-tertiary hover:text-foreground transition-colors font-mono text-sm tracking-wide"
+                      >
+                        <ExternalLink size={16} />
+                        {project.link.includes("github.com")
+                          ? "GitHub"
+                          : "Visitar sitio"}
+                      </a>
+                    )}
+                    {project.empresa && (
+                      <p className="text-xs text-muted-foreground font-mono">
+                        Empresa: {project.empresa}
+                      </p>
+                    )}
+                  </div>
                 </div>
-              </div>
-            </article>
-          ))}
+
+                <div
+                  className={`${
+                    index % 2 === 1 ? "md:col-start-1 md:row-start-1" : ""
+                  }`}
+                >
+                  <div className="relative aspect-video rounded overflow-hidden border border-border/40 bg-card hover:border-tertiary/30 transition-all duration-300 hover:scale-[1.02]">
+                    <Image
+                      src={project.image || "/placeholder.svg"}
+                      alt={`Vista previa del proyecto ${project.title}`}
+                      fill
+                      className="object-contain p-2"
+                    />
+                  </div>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>

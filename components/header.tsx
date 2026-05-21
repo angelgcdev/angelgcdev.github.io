@@ -17,93 +17,121 @@ export default function Header() {
   };
 
   return (
-    <header className="h-16 md:h-[10vh] fixed top-0 left-0 right-0 z-50 bg-[#0a0a0f]/95 backdrop-blur-sm ">
-      <div className="flex items-center justify-between px-8 h-full">
-        <div className="">
+    <header className="h-16 md:h-[10vh] fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border/50">
+      <div className="flex items-center justify-between px-8 h-full max-w-7xl mx-auto w-full">
+        <div>
           <Link
             href="#home"
-            className=" inline-block
-    rounded-full
-    transition-all
-    duration-200
-    hover:scale-105
-    active:scale-95
-    hover:drop-shadow-[0_0_12px_rgba(28,92,251,0.6)]
-    focus:outline-none
-    focus-visible:ring-2
-    focus-visible:ring-purple-500
-    focus-visible:ring-offset-2
-    focus-visible:ring-offset-[#0a0a0f]"
+            className="inline-block rounded-full transition-all duration-200 hover:scale-105 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           >
             <Image
               src="/logo.svg"
               alt="logo"
-              width={70}
-              height={70}
+              width={50}
+              height={50}
               className="cursor-pointer"
-            ></Image>
+            />
           </Link>
         </div>
 
+        {/* Desktop Navigation */}
+        <nav className="hidden md:flex items-center gap-8">
+          <Link
+            href="#aboutme"
+            className="group text-sm font-mono text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1"
+          >
+            <span className="text-tertiary">01.</span>
+            <span className="font-sans">Acerca de mi</span>
+          </Link>
+          <Link
+            href="#portfolio"
+            className="group text-sm font-mono text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1"
+          >
+            <span className="text-tertiary">02.</span>
+            <span className="font-sans">Portafolio</span>
+          </Link>
+          <Link
+            href="#skills"
+            className="group text-sm font-mono text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1"
+          >
+            <span className="text-tertiary">03.</span>
+            <span className="font-sans">Habilidades</span>
+          </Link>
+          <Link
+            href="https://angelgcdev.github.io/experimentos-y-apuntes/"
+            target="_blank"
+            className="group text-sm font-mono text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1"
+          >
+            <span className="text-tertiary">04.</span>
+            <span className="font-sans">Experimentos</span>
+          </Link>
+          <Link
+            href="#contact"
+            className="group text-sm font-mono text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1"
+          >
+            <span className="text-tertiary">05.</span>
+            <span className="font-sans">Contáctame</span>
+          </Link>
+        </nav>
+
+        {/* Mobile Navigation Dropdown */}
         <nav
           className={`${
             isMenuOpen ? "flex" : "hidden"
-          } absolute top-full left-0 right-0 bg-[#0a0a0f]/95 backdrop-blur-sm flex-col gap-6 p-6 border-b border-white/10`}
+          } md:hidden absolute top-full left-0 right-0 bg-background/95 backdrop-blur-sm flex-col gap-5 p-6 border-b border-border/50`}
         >
-          {/* <Link
-            href="#home"
-            onClick={closeMenu}
-            className="text-gray-300 hover:text-white transition-colors"
-          >
-            Inicio
-          </Link> */}
           <Link
             href="#aboutme"
             onClick={closeMenu}
-            className="text-gray-300 hover:text-white transition-colors"
+            className="text-sm font-mono text-muted-foreground hover:text-foreground transition-colors flex items-center gap-2"
           >
-            Acerca de mi
+            <span className="text-tertiary">01.</span>
+            <span className="font-sans">Acerca de mi</span>
           </Link>
           <Link
             href="#portfolio"
             onClick={closeMenu}
-            className="text-gray-300 hover:text-white transition-colors"
+            className="text-sm font-mono text-muted-foreground hover:text-foreground transition-colors flex items-center gap-2"
           >
-            Portafolio
+            <span className="text-tertiary">02.</span>
+            <span className="font-sans">Portafolio</span>
           </Link>
           <Link
             href="#skills"
             onClick={closeMenu}
-            className="text-gray-300 hover:text-white transition-colors"
+            className="text-sm font-mono text-muted-foreground hover:text-foreground transition-colors flex items-center gap-2"
           >
-            Mis habilidades
+            <span className="text-tertiary">03.</span>
+            <span className="font-sans">Habilidades</span>
           </Link>
           <Link
             href="https://angelgcdev.github.io/experimentos-y-apuntes/"
             onClick={closeMenu}
             target="_blank"
-            className="text-gray-300 hover:text-white transition-colors"
+            className="text-sm font-mono text-muted-foreground hover:text-foreground transition-colors flex items-center gap-2"
           >
-            Experimentos y apuntes
+            <span className="text-tertiary">04.</span>
+            <span className="font-sans">Experimentos y apuntes</span>
           </Link>
           <Link
             href="#contact"
             onClick={closeMenu}
-            className="text-gray-300 hover:text-white transition-colors"
+            className="text-sm font-mono text-muted-foreground hover:text-foreground transition-colors flex items-center gap-2"
           >
-            Contáctame
+            <span className="text-tertiary">05.</span>
+            <span className="font-sans">Contáctame</span>
           </Link>
         </nav>
 
         <button
           onClick={toggleMenu}
-          className="text-white hover:text-purple-400 transition-colors"
+          className="md:hidden text-foreground hover:text-tertiary transition-colors"
           aria-label="Toggle menu"
         >
           {isMenuOpen ? (
-            <X className="w-7 h-7 md:w-9 md:h-9" />
+            <X className="w-7 h-7" />
           ) : (
-            <Menu className="w-7 h-7 md:w-12 md:h-12" />
+            <Menu className="w-7 h-7" />
           )}
         </button>
       </div>

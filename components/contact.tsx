@@ -1,49 +1,73 @@
-import { Phone, Mail } from "lucide-react";
-import Image from "next/image";
+import { Mail, Phone, MapPin, Linkedin } from "lucide-react";
+
+const contactInfo = [
+  {
+    label: "Email",
+    value: "angelgcdev@gmail.com",
+    icon: Mail,
+    link: "mailto:angelgcdev@gmail.com",
+  },
+  {
+    label: "WhatsApp",
+    value: "+591 74903382",
+    icon: Phone,
+    link: "https://wa.me/74903382",
+  },
+  {
+    label: "Location",
+    value: "Bolivia",
+    icon: MapPin,
+  },
+  {
+    label: "LinkedIn",
+    value: "linkedin.com/in/angelgcdev",
+    icon: Linkedin,
+    link: "https://linkedin.com/in/angelgcdev",
+  },
+];
 
 export default function Contact() {
   return (
     <section
       id="contact"
-      className="bg-gradient-to-r from-blue-600/20 via-purple-600/20 to-transparent"
+      className="bg-background min-h-screen scroll-mt-[10vh] py-20 flex items-center"
     >
-      <div className="container mx-auto px-4 py-16">
-        <h2 className="text-4xl md:text-5xl font-bold text-center mb-8 text-white">
+      <div className="container mx-auto px-4 max-w-7xl">
+        <h2 className="text-4xl md:text-5xl font-bold text-center mb-20 text-foreground font-sans tracking-tighter">
           Contáctame
         </h2>
-        <h3 className="text-xl md:text-2xl text-center mb-12 text-gray-300">
-          Enviame un mensaje
-        </h3>
 
-        <div className="grid md:grid-cols-2 gap-8 max-w-2xl mx-auto">
-          <a
-            href="https://wa.me/74903382"
-            target="_blank"
-            rel="noopener noreferrer" //para prevenir ataques de reverse tabnabbing y proteger la privacidad del usuario.
-            className="flex items-center gap-4 p-6 bg-white/5 rounded-xl hover:scale-105 transition-transform"
-          >
-            <div className="w-12 h-12 flex items-center justify-center">
-              <Image
-                src="/images/whatsapp.svg"
-                width={50}
-                height={50}
-                alt="WhatsApp logo"
-              />
-            </div>
-            <p className="text-white font-semibold">🇧🇴 +591 74903382</p>
-          </a>
-
-          <a
-            href="mailto:angelgcdev@gmail.com"
-            className="flex items-center gap-4 p-6 bg-white/5 rounded-xl hover:scale-105 transition-transform"
-          >
-            <div className="w-12 h-12 flex items-center justify-center bg-gradient-to-br from-blue-600 to-purple-600 rounded-lg">
-              <Mail className="text-white" size={24} />
-            </div>
-            <p className="text-white font-semibold group-hover:text-purple-400 transition-colors">
-              angelgcdev@gmail.com
-            </p>
-          </a>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
+          {contactInfo.map((info) => {
+            const Icon = info.icon;
+            return (
+              <div
+                key={info.label}
+                className="flex flex-col items-center gap-4 p-8 bg-card text-card-foreground border border-border/40 rounded transition-all duration-300 hover:bg-accent/50 hover:border-tertiary/30 hover:-translate-y-1 hover:shadow-lg hover:shadow-tertiary/5"
+              >
+                <div className="p-3 bg-tertiary/10 rounded text-tertiary">
+                  <Icon size={24} />
+                </div>
+                <h3 className="text-muted-foreground font-mono text-xs uppercase tracking-wider">
+                  {info.label}
+                </h3>
+                {info.link ? (
+                  <a
+                    href={info.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-foreground hover:text-tertiary font-sans font-semibold text-center break-all transition-colors text-sm"
+                  >
+                    {info.value}
+                  </a>
+                ) : (
+                  <p className="text-foreground font-sans font-semibold text-center break-all text-sm">
+                    {info.value}
+                  </p>
+                )}
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>
