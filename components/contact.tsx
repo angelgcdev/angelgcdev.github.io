@@ -45,7 +45,7 @@ export default function Contact() {
                   <Icon size={20} />
                 </div>
                 <div>
-                  <h3 className="text-muted-foreground font-mono text-[10px] uppercase tracking-wider mb-1">
+                  <h3 className="text-secondary font-mono text-[10px] uppercase tracking-wider mb-1">
                     {info.label}
                   </h3>
                   {info.link ? (

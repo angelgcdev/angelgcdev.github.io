@@ -21,7 +21,7 @@ export default function Footer() {
             </span>
           </div>
 
-          <p className="text-muted-foreground text-[11px] text-center md:text-left font-mono">
+          <p className="text-secondary text-[11px] text-center md:text-left font-mono">
             © {new Date().getFullYear()} Luis Angel Gutierrez Cantuta.
           </p>
 
@@ -30,7 +30,7 @@ export default function Footer() {
               href="https://wa.me/74903382"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-muted-foreground hover:text-tertiary transition-all duration-300 hover:-translate-y-0.5"
+              className="text-secondary hover:text-tertiary transition-all duration-300 hover:-translate-y-0.5"
               aria-label="WhatsApp"
             >
               <Phone size={18} />
@@ -39,7 +39,7 @@ export default function Footer() {
               href="https://github.com/angelgcdev"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-muted-foreground hover:text-tertiary transition-all duration-300 hover:-translate-y-0.5"
+              className="text-secondary hover:text-tertiary transition-all duration-300 hover:-translate-y-0.5"
               aria-label="GitHub"
             >
               <Github size={18} />
@@ -48,7 +48,7 @@ export default function Footer() {
               href="https://linkedin.com/in/angelgcdev"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-muted-foreground hover:text-tertiary transition-all duration-300 hover:-translate-y-0.5"
+              className="text-secondary hover:text-tertiary transition-all duration-300 hover:-translate-y-0.5"
               aria-label="LinkedIn"
             >
               <Linkedin size={18} />
@@ -57,7 +57,7 @@ export default function Footer() {
               href="https://www.facebook.com/luisangel.gutierrezcantuta"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-muted-foreground hover:text-tertiary transition-all duration-300 hover:-translate-y-0.5"
+              className="text-secondary hover:text-tertiary transition-all duration-300 hover:-translate-y-0.5"
               aria-label="Facebook"
             >
               <Facebook size={18} />

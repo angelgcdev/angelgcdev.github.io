@@ -21,7 +21,7 @@ colors:
   primary-container: "#dde3eb"
   on-primary-container: "#5f656c"
   inverse-primary: "#595f66"
-  secondary: "#b9c8de"
+  secondary: "#94a3b8"
   on-secondary: "#233143"
   secondary-container: "#39485a"
   on-secondary-container: "#a7b6cc"

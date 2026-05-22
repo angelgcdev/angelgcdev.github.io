@@ -24,7 +24,10 @@ export default function Sidebar() {
       });
     };
 
-    const observer = new IntersectionObserver(observerCallback, observerOptions);
+    const observer = new IntersectionObserver(
+      observerCallback,
+      observerOptions,
+    );
 
     NAV_ITEMS.forEach((item) => {
       const element = document.getElementById(item.sectionId);
@@ -35,10 +38,18 @@ export default function Sidebar() {
   }, []);
 
   const socialLinks = [
-    { icon: Phone, href: "https://wa.me/74903382", label: "WhatsApp" },
     { icon: Github, href: "https://github.com/angelgcdev", label: "GitHub" },
-    { icon: Linkedin, href: "https://linkedin.com/in/angelgcdev", label: "LinkedIn" },
-    { icon: Facebook, href: "https://www.facebook.com/luisangel.gutierrezcantuta", label: "Facebook" },
+    {
+      icon: Linkedin,
+      href: "https://linkedin.com/in/angelgcdev",
+      label: "LinkedIn",
+    },
+    { icon: Phone, href: "https://wa.me/74903382", label: "WhatsApp" },
+    {
+      icon: Facebook,
+      href: "https://www.facebook.com/luisangel.gutierrezcantuta",
+      label: "Facebook",
+    },
   ];
 
   return (
@@ -49,11 +60,12 @@ export default function Sidebar() {
           <h1 className="text-4xl font-bold tracking-tight text-foreground font-sans">
             Luis Angel Gutierrez Cantuta
           </h1>
-          <h2 className="text-xl font-medium text-muted-foreground font-sans">
+          <h2 className="text-xl font-medium text-secondary font-sans">
             Desarrollador Web
           </h2>
-          <p className="max-w-[30rem] text-sm text-muted-foreground leading-relaxed font-sans">
-            Egresado de Ingeniería de Sistemas. Apasionado por crear experiencias digitales innovadoras y eficientes.
+          <p className="max-w-[30rem] text-sm text-secondary leading-relaxed font-sans">
+            Apasionado por crear experiencias digitales innovadoras y
+            eficientes.
           </p>
           <div className="relative w-full max-w-xs aspect-square rounded-lg overflow-hidden border border-border/40 grayscale hover:grayscale-0 transition-all duration-500 mt-6">
             <Image
@@ -62,6 +74,22 @@ export default function Sidebar() {
               fill
               className="object-cover"
             />
+          </div>
+
+          <div className="flex flex-wrap gap-4 pt-4">
+            <a
+              href="/documentos/CV-ANGELGCDEV.pdf"
+              download
+              className="inline-block px-6 py-3 border border-tertiary text-tertiary hover:bg-tertiary/10 font-mono text-xs uppercase tracking-wider rounded transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              Descargar CV
+            </a>
+            <a
+              href="#contact"
+              className="inline-block px-6 py-3 border border-border bg-transparent text-foreground hover:bg-accent hover:text-accent-foreground font-mono text-xs uppercase tracking-wider rounded transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              Contáctame
+            </a>
           </div>
         </section>
 
@@ -76,21 +104,27 @@ export default function Sidebar() {
                 >
                   <span
                     className={`text-xs transition-colors duration-300 ${
-                      activeSection === item.sectionId ? "text-tertiary" : "text-muted-foreground group-hover:text-foreground"
+                      activeSection === item.sectionId
+                        ? "text-tertiary"
+                        : "text-secondary group-hover:text-foreground"
                     }`}
                   >
                     {item.number}.
                   </span>
                   <span
                     className={`text-sm transition-colors duration-300 ${
-                      activeSection === item.sectionId ? "text-foreground" : "text-muted-foreground group-hover:text-foreground"
+                      activeSection === item.sectionId
+                        ? "text-foreground"
+                        : "text-secondary group-hover:text-foreground"
                     }`}
                   >
                     {item.label}
                   </span>
                   <div
                     className={`h-[1px] bg-tertiary transition-all duration-300 ${
-                      activeSection === item.sectionId ? "w-8 opacity-100" : "w-0 opacity-0"
+                      activeSection === item.sectionId
+                        ? "w-8 opacity-100"
+                        : "w-0 opacity-0"
                     }`}
                   />
                 </Link>
@@ -110,7 +144,7 @@ export default function Sidebar() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={link.label}
-                className="text-muted-foreground hover:text-tertiary transition-all duration-300 hover:-translate-y-0.5"
+                className="text-secondary hover:text-tertiary transition-all duration-300 hover:-translate-y-0.5"
               >
                 <link.icon size={20} />
               </a>

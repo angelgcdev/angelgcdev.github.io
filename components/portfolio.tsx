@@ -77,7 +77,7 @@ export default function Portfolio() {
                   <h3 className="text-2xl md:text-3xl font-bold text-foreground font-sans tracking-tight">
                     {project.title}
                   </h3>
-                  <p className="text-muted-foreground leading-relaxed text-sm sm:text-base max-w-xl">
+                  <p className="text-secondary leading-relaxed text-sm sm:text-base max-w-xl">
                     {project.description}
                   </p>
                   
@@ -109,7 +109,7 @@ export default function Portfolio() {
                       </a>
                     )}
                     {project.empresa && (
-                      <p className="text-xs text-muted-foreground font-mono">
+                      <p className="text-xs text-secondary font-mono">
                         Empresa: {project.empresa}
                       </p>
                     )}

@@ -3,7 +3,8 @@
 
 @custom-variant dark (&:is(.dark *));
 
-:root, .dark {
+:root,
+.dark {
   --background: #0b1326;
   --foreground: #dae2fd;
   --card: #171f33;
@@ -12,7 +13,7 @@
   --popover-foreground: #dae2fd;
   --primary: #ffffff;
   --primary-foreground: #2b3137;
-  --secondary: #b9c8de;
+  --secondary: #94a3b8;
   --secondary-foreground: #233143;
   --muted: #2d3449;
   --muted-foreground: #c5c6cb;
@@ -22,7 +23,7 @@
   --destructive-foreground: #690005;
   --border: #44474a;
   --input: #44474a;
-  --ring: #B18AFF;
+  --ring: #b18aff;
   --radius: 0.25rem;
 
   /* Custom slate & violet tokens */
@@ -42,15 +43,17 @@
   --outline-variant: #44474a;
   --surface-tint: #c1c7cf;
 
-  --tertiary: #B18AFF;
+  --tertiary: #b18aff;
   --on-tertiary: #180047;
-  --tertiary-container: #EEE6FF;
-  --on-tertiary-container: #3600A3;
+  --tertiary-container: #eee6ff;
+  --on-tertiary-container: #3600a3;
 }
 
 @theme {
   --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-mono:
+    var(--font-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    monospace;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
