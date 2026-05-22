@@ -44,25 +44,25 @@ export default function Contact() {
                 <div className="w-10 h-10 flex items-center justify-center rounded-full bg-tertiary/10 text-tertiary">
                   <Icon size={20} />
                 </div>
-                <div>
-                  <h3 className="text-secondary font-mono text-[10px] uppercase tracking-wider mb-1">
-                    {info.label}
-                  </h3>
-                  {info.link ? (
-                    <a
-                      href={info.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-foreground hover:text-tertiary font-sans font-medium text-sm transition-colors break-all"
-                    >
-                      {info.value}
-                    </a>
-                  ) : (
-                    <p className="text-foreground font-sans font-medium text-sm break-all">
-                      {info.value}
-                    </p>
-                  )}
-                </div>
+                 <div>
+                   <h3 className="text-secondary font-mono text-label-md uppercase tracking-wider mb-1">
+                     {info.label}
+                   </h3>
+                   {info.link ? (
+                     <a
+                       href={info.link}
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       className="text-foreground hover:text-tertiary font-sans font-medium text-body-md transition-colors break-all"
+                     >
+                       {info.value}
+                     </a>
+                   ) : (
+                     <p className="text-foreground font-sans font-medium text-body-md break-all">
+                       {info.value}
+                     </p>
+                   )}
+                 </div>
               </div>
             );
           })}

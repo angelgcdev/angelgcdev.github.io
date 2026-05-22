@@ -97,6 +97,14 @@
   --color-tertiary-container: var(--tertiary-container);
   --color-on-tertiary-container: var(--on-tertiary-container);
 
+  --text-display: 80px;
+  --text-headline-lg: 48px;
+  --text-headline-md: 24px;
+  --text-body-lg: 20px;
+  --text-body-md: 16px;
+  --text-label-md: 14px;
+  --text-code: 13px;
+
   --radius-sm: 0.125rem;
   --radius-md: 0.375rem;
   --radius-lg: 0.5rem;

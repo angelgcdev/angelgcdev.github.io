@@ -28,7 +28,7 @@ export default function RootLayout({
   return (
     <html lang="es" className={`${inter.variable} ${firaSans.variable} dark`}>
       <body
-        className="font-sans antialiased bg-background text-foreground tracking-normal leading-relaxed text-base"
+        className="font-sans antialiased bg-background text-foreground tracking-normal leading-relaxed text-body-md"
       >
         {children}
       </body>

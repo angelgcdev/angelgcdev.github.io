@@ -32,9 +32,9 @@ export default function Skills() {
                   className="object-contain filter grayscale opacity-70 hover:grayscale-0 hover:opacity-100 transition-all duration-500"
                 />
               </div>
-              <figcaption className="text-foreground font-medium text-center text-sm font-sans tracking-wide">
-                {skill.name}
-              </figcaption>
+               <figcaption className="text-foreground font-medium text-center text-label-md font-sans tracking-wide">
+                 {skill.name}
+               </figcaption>
             </figure>
           ))}
         </div>

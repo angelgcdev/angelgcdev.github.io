@@ -16,7 +16,7 @@ export default function Footer() {
                 className="object-contain"
               />
             </div>
-            <span className="text-foreground font-bold tracking-wider font-sans text-xs uppercase">
+            <span className="text-foreground font-bold tracking-wider font-sans text-label-md uppercase">
               ANGELGCDEV
             </span>
           </div>

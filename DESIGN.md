@@ -57,7 +57,7 @@ typography:
     letterSpacing: -0.02em
   headline-lg:
     fontFamily: Inter
-    fontSize: 32px
+    fontSize: 48px
     fontWeight: "600"
     lineHeight: "1.2"
   headline-lg-mobile:

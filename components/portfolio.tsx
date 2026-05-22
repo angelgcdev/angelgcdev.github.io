@@ -71,13 +71,13 @@ export default function Portfolio() {
                     index % 2 === 1 ? "md:col-start-2" : ""
                   }`}
                 >
-                  <h3 className="text-tertiary font-mono text-xs uppercase tracking-wider">
+                  <h3 className="text-label-md text-tertiary font-mono uppercase tracking-wider">
                     PROYECTO 0{project.number}
                   </h3>
-                  <h3 className="text-2xl md:text-3xl font-bold text-foreground font-sans tracking-tight">
+                  <h3 className="text-headline-md font-bold text-foreground font-sans tracking-tight">
                     {project.title}
                   </h3>
-                  <p className="text-secondary leading-relaxed text-sm sm:text-base max-w-xl">
+                  <p className="text-secondary leading-relaxed text-body-md max-w-xl">
                     {project.description}
                   </p>
                   
@@ -86,7 +86,7 @@ export default function Portfolio() {
                       {techList.map((tech) => (
                         <span
                           key={tech}
-                          className="font-mono text-[10px] text-tertiary bg-tertiary/10 px-2 py-0.5 rounded"
+                          className="font-mono text-code text-tertiary bg-tertiary/10 px-2 py-0.5 rounded"
                         >
                           {tech}
                         </span>
@@ -100,7 +100,7 @@ export default function Portfolio() {
                         href={project.link}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-tertiary hover:text-foreground transition-colors font-mono text-sm tracking-wide"
+                        className="inline-flex items-center gap-1.5 text-tertiary hover:text-foreground transition-colors font-mono text-body-md tracking-wide"
                       >
                         <ExternalLink size={16} />
                         {project.link.includes("github.com")
@@ -109,7 +109,7 @@ export default function Portfolio() {
                       </a>
                     )}
                     {project.empresa && (
-                      <p className="text-xs text-secondary font-mono">
+                      <p className="text-code text-secondary font-mono">
                         Empresa: {project.empresa}
                       </p>
                     )}

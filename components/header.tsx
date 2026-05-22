@@ -38,21 +38,21 @@ export default function Header() {
         <nav className="hidden md:flex items-center gap-8">
           <Link
             href="#aboutme"
-            className="group text-sm font-mono text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1"
+            className="group text-body-md font-mono text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1"
           >
             <span className="text-tertiary">01.</span>
             <span className="font-sans">Acerca de mi</span>
           </Link>
           <Link
             href="#portfolio"
-            className="group text-sm font-mono text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1"
+            className="group text-body-md font-mono text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1"
           >
             <span className="text-tertiary">02.</span>
             <span className="font-sans">Portafolio</span>
           </Link>
           <Link
             href="#skills"
-            className="group text-sm font-mono text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1"
+            className="group text-body-md font-mono text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1"
           >
             <span className="text-tertiary">03.</span>
             <span className="font-sans">Habilidades</span>
@@ -60,14 +60,14 @@ export default function Header() {
           <Link
             href="https://angelgcdev.github.io/experimentos-y-apuntes/"
             target="_blank"
-            className="group text-sm font-mono text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1"
+            className="group text-body-md font-mono text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1"
           >
             <span className="text-tertiary">04.</span>
             <span className="font-sans">Experimentos</span>
           </Link>
           <Link
             href="#contact"
-            className="group text-sm font-mono text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1"
+            className="group text-body-md font-mono text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1"
           >
             <span className="text-tertiary">05.</span>
             <span className="font-sans">Contáctame</span>
@@ -83,7 +83,7 @@ export default function Header() {
           <Link
             href="#aboutme"
             onClick={closeMenu}
-            className="text-sm font-mono text-muted-foreground hover:text-foreground transition-colors flex items-center gap-2"
+            className="text-body-md font-mono text-muted-foreground hover:text-foreground transition-colors flex items-center gap-2"
           >
             <span className="text-tertiary">01.</span>
             <span className="font-sans">Acerca de mi</span>
@@ -91,7 +91,7 @@ export default function Header() {
           <Link
             href="#portfolio"
             onClick={closeMenu}
-            className="text-sm font-mono text-muted-foreground hover:text-foreground transition-colors flex items-center gap-2"
+            className="text-body-md font-mono text-muted-foreground hover:text-foreground transition-colors flex items-center gap-2"
           >
             <span className="text-tertiary">02.</span>
             <span className="font-sans">Portafolio</span>
@@ -99,7 +99,7 @@ export default function Header() {
           <Link
             href="#skills"
             onClick={closeMenu}
-            className="text-sm font-mono text-muted-foreground hover:text-foreground transition-colors flex items-center gap-2"
+            className="text-body-md font-mono text-muted-foreground hover:text-foreground transition-colors flex items-center gap-2"
           >
             <span className="text-tertiary">03.</span>
             <span className="font-sans">Habilidades</span>
@@ -108,7 +108,7 @@ export default function Header() {
             href="https://angelgcdev.github.io/experimentos-y-apuntes/"
             onClick={closeMenu}
             target="_blank"
-            className="text-sm font-mono text-muted-foreground hover:text-foreground transition-colors flex items-center gap-2"
+            className="text-body-md font-mono text-muted-foreground hover:text-foreground transition-colors flex items-center gap-2"
           >
             <span className="text-tertiary">04.</span>
             <span className="font-sans">Experimentos y apuntes</span>
@@ -116,7 +116,7 @@ export default function Header() {
           <Link
             href="#contact"
             onClick={closeMenu}
-            className="text-sm font-mono text-muted-foreground hover:text-foreground transition-colors flex items-center gap-2"
+            className="text-body-md font-mono text-muted-foreground hover:text-foreground transition-colors flex items-center gap-2"
           >
             <span className="text-tertiary">05.</span>
             <span className="font-sans">Contáctame</span>
