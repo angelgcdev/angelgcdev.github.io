@@ -1,19 +1,20 @@
+import Image from "next/image";
+
 export default function AboutMe() {
   return (
     <section
       id="aboutme"
-      className="bg-background scroll-mt-[10vh] py-20 flex items-center"
+      className="bg-background scroll-mt-[10vh] flex"
     >
       <div className="container mx-auto px-4 max-w-7xl">
         <div className="flex flex-col gap-6">
-          <div>
-            <p className="text-tertiary font-mono text-label-md uppercase tracking-wider mb-2">
-              ¡Hola! Yo soy
-            </p>
-            <h1 className="text-headline-lg font-bold text-foreground font-sans tracking-tight mb-6">
-              Luis Angel Gutierrez Cantuta
-            </h1>
-          </div>
+            <Image 
+              src="/images/perfil.jpg" 
+              alt="Luis Angel Gutierrez Cantuta" 
+              width={1200} 
+              height={800} 
+              className="w-full h-auto rounded-xl object-cover mb-6"
+            />
           <div className="space-y-4 text-secondary text-body-md leading-relaxed max-w-2xl">
             <p>
               Soy Egresado de la carrera de Ingeniería de Sistemas de la
@@ -23,9 +24,6 @@ export default function AboutMe() {
               Me encuentro abierto a nuevos desafíos que me permitan continuar
               desarrollando mis habilidades y aplicar mis conocimientos en
               entornos profesionales.
-            </p>
-            <p>
-              ¡Gracias por su tiempo y consideración!
             </p>
             <div className="flex flex-wrap gap-4 pt-4">
               <a

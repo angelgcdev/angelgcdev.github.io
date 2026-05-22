@@ -85,15 +85,7 @@ export default function Sidebar() {
                     }`}
                   />
 
-                  <span
-                    className={`text-label-md transition-colors duration-300 ${
-                      activeSection === item.sectionId
-                        ? "text-tertiary"
-                        : "text-secondary group-hover:text-foreground"
-                    }`}
-                  >
-                    {item.number}.
-                  </span>
+
                   <span
                     className={`text-body-md transition-colors duration-300 ${
                       activeSection === item.sectionId
