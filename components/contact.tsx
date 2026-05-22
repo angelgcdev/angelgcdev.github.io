@@ -30,41 +30,39 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="bg-background min-h-screen scroll-mt-[10vh] py-20 flex items-center"
+      className="bg-background scroll-mt-[10vh] py-20 flex items-center"
     >
       <div className="container mx-auto px-4 max-w-7xl">
-        <h2 className="text-4xl md:text-5xl font-bold text-center mb-20 text-foreground font-sans tracking-tighter">
-          Contáctame
-        </h2>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-6xl mx-auto">
           {contactInfo.map((info) => {
             const Icon = info.icon;
             return (
               <div
                 key={info.label}
-                className="flex flex-col items-center gap-4 p-8 bg-card text-card-foreground border border-border/40 rounded transition-all duration-300 hover:bg-accent/50 hover:border-tertiary/30 hover:-translate-y-1 hover:shadow-lg hover:shadow-tertiary/5"
+                className="flex flex-col gap-4 p-6 bg-card/50 text-card-foreground border border-border/40 rounded-lg transition-all duration-500 hover:border-tertiary/30 hover:bg-card"
               >
-                <div className="p-3 bg-tertiary/10 rounded text-tertiary">
-                  <Icon size={24} />
+                <div className="w-10 h-10 flex items-center justify-center rounded-full bg-tertiary/10 text-tertiary">
+                  <Icon size={20} />
                 </div>
-                <h3 className="text-muted-foreground font-mono text-xs uppercase tracking-wider">
-                  {info.label}
-                </h3>
-                {info.link ? (
-                  <a
-                    href={info.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-foreground hover:text-tertiary font-sans font-semibold text-center break-all transition-colors text-sm"
-                  >
-                    {info.value}
-                  </a>
-                ) : (
-                  <p className="text-foreground font-sans font-semibold text-center break-all text-sm">
-                    {info.value}
-                  </p>
-                )}
+                <div>
+                  <h3 className="text-muted-foreground font-mono text-[10px] uppercase tracking-wider mb-1">
+                    {info.label}
+                  </h3>
+                  {info.link ? (
+                    <a
+                      href={info.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-foreground hover:text-tertiary font-sans font-medium text-sm transition-colors break-all"
+                    >
+                      {info.value}
+                    </a>
+                  ) : (
+                    <p className="text-foreground font-sans font-medium text-sm break-all">
+                      {info.value}
+                    </p>
+                  )}
+                </div>
               </div>
             );
           })}

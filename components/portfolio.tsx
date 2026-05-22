@@ -47,16 +47,11 @@ export default function Portfolio() {
   return (
     <section
       id="portfolio"
-      className="bg-background min-h-screen scroll-mt-[10vh] py-20 flex items-center"
+      className="bg-background scroll-mt-[10vh] py-20 flex items-center"
     >
       <div className="container mx-auto px-4 max-w-7xl">
-        <h2 className="text-4xl md:text-5xl font-bold text-center mb-20 text-foreground font-sans tracking-tighter">
-          Portafolio
-        </h2>
-
         <div className="space-y-24">
           {projects.map((project, index) => {
-            // Split tech string by comma or newline to render individual chips
             const techList = project.tech
               ? project.tech
                   .split(/[\n,]+/)
@@ -82,7 +77,7 @@ export default function Portfolio() {
                   <h3 className="text-2xl md:text-3xl font-bold text-foreground font-sans tracking-tight">
                     {project.title}
                   </h3>
-                  <p className="text-muted-foreground leading-relaxed text-sm sm:text-base">
+                  <p className="text-muted-foreground leading-relaxed text-sm sm:text-base max-w-xl">
                     {project.description}
                   </p>
                   
@@ -91,7 +86,7 @@ export default function Portfolio() {
                       {techList.map((tech) => (
                         <span
                           key={tech}
-                          className="font-mono text-[11px] text-tertiary bg-tertiary/10 px-2 py-0.5 rounded"
+                          className="font-mono text-[10px] text-tertiary bg-tertiary/10 px-2 py-0.5 rounded"
                         >
                           {tech}
                         </span>
@@ -99,7 +94,7 @@ export default function Portfolio() {
                     </div>
                   )}
 
-                  <div className="pt-2 flex flex-col gap-2">
+                  <div className="pt-4 flex flex-col gap-2">
                     {project.link && (
                       <a
                         href={project.link}
@@ -126,12 +121,12 @@ export default function Portfolio() {
                     index % 2 === 1 ? "md:col-start-1 md:row-start-1" : ""
                   }`}
                 >
-                  <div className="relative aspect-video rounded overflow-hidden border border-border/40 bg-card hover:border-tertiary/30 transition-all duration-300 hover:scale-[1.02]">
+                  <div className="relative aspect-video rounded-lg overflow-hidden border border-border/40 bg-card hover:border-tertiary/30 transition-all duration-500 group">
                     <Image
                       src={project.image || "/placeholder.svg"}
                       alt={`Vista previa del proyecto ${project.title}`}
                       fill
-                      className="object-contain p-2"
+                      className="object-contain p-4 transition-transform duration-500 group-hover:scale-105"
                     />
                   </div>
                 </div>
