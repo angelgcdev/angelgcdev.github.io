@@ -25,19 +25,19 @@ export default function Skills() {
           {skills.map((skill) => (
             <figure
               key={skill.name}
-              className="flex flex-col items-center gap-4 p-8 bg-card/50 text-card-foreground border border-border/40 rounded-lg transition-all duration-500 hover:border-tertiary/30 hover:bg-card"
+              className="flex flex-col items-center gap-4 p-8 bg-card/50 text-card-foreground rounded-md transition-all duration-500 hover:bg-card"
             >
               <div className="relative w-16 h-16">
                 <Image
                   src={skill.image || "/placeholder.svg"}
                   alt={skill.name}
                   fill
-                  className="object-contain filter grayscale opacity-70 hover:grayscale-0 hover:opacity-100 transition-all duration-500"
+                  className="object-contain filter"
                 />
               </div>
-               <figcaption className="text-foreground font-medium text-center text-label-md font-sans tracking-wide">
-                 {skill.name}
-               </figcaption>
+              <figcaption className="text-foreground font-medium text-center text-label-md font-sans tracking-wide">
+                {skill.name}
+              </figcaption>
             </figure>
           ))}
         </div>

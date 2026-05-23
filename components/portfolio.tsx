@@ -1,5 +1,15 @@
 import Image from "next/image";
 import { ExternalLink } from "lucide-react";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 
 const projects = [
   {
@@ -63,76 +73,70 @@ export default function Portfolio() {
               : [];
 
             return (
-              <article
-                key={project.number}
-                className={`grid md:grid-cols-2 gap-12 items-center ${
-                  index % 2 === 1 ? "md:grid-flow-dense" : ""
-                }`}
-              >
-                <div
-                  className={`space-y-4 ${
-                    index % 2 === 1 ? "md:col-start-2" : ""
-                  }`}
-                >
-                  <h3 className="text-label-md text-tertiary font-mono uppercase tracking-wider">
-                    PROYECTO 0{project.number}
-                  </h3>
-                  <h3 className="text-headline-md font-bold text-foreground font-sans tracking-tight">
-                    {project.title}
-                  </h3>
-                  <p className="text-secondary leading-relaxed text-body-md max-w-xl">
-                    {project.description}
-                  </p>
-                  
-                  {techList.length > 0 && (
-                    <div className="flex flex-wrap gap-2 pt-2">
-                      {techList.map((tech) => (
-                        <span
-                          key={tech}
-                          className="font-mono text-code text-tertiary bg-tertiary/10 px-2 py-0.5 rounded"
-                        >
-                          {tech}
-                        </span>
-                      ))}
+              <article key={project.number}>
+                <Card className="group border-none bg-surface-container shadow-none rounded-md transition-all duration-300 hover:-translate-y-1 hover:bg-surface-container-high overflow-hidden">
+                  <div className="grid md:grid-cols-2 gap-8 p-6 items-center">
+                    <div className="space-y-6">
+                      <div className="space-y-4">
+                        <h3 className="text-headline-md font-bold text-foreground font-sans tracking-tight transition-colors duration-300 group-hover:text-tertiary">
+                          {project.title}
+                        </h3>
+                        <p className="text-secondary leading-[1.6] text-body-md max-w-xl">
+                          {project.description}
+                        </p>
+                      </div>
+                      
+                      {techList.length > 0 && (
+                        <div className="flex flex-wrap gap-2">
+                          {techList.map((tech) => (
+                            <Badge
+                              key={tech}
+                              variant="secondary"
+                              className="font-mono text-code text-tertiary bg-tertiary/10 hover:bg-tertiary/20 border-none rounded-md"
+                            >
+                              {tech}
+                            </Badge>
+                          ))}
+                        </div>
+                      )}
+                      
+                      <div className="flex flex-col items-start gap-4 pt-2">
+                        {project.link && (
+                          <Button
+                            asChild
+                            variant="outline"
+                            className="inline-flex items-center gap-1.5 border-primary text-primary bg-transparent hover:bg-primary/10 transition-colors font-mono text-label-md rounded-md h-auto py-2 px-4"
+                          >
+                            <a
+                              href={project.link}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                            >
+                              <ExternalLink size={16} />
+                              {project.link.includes("github.com")
+                                ? "GitHub"
+                                : "Visitar sitio"}
+                            </a>
+                          </Button>
+                        )}
+                        {project.empresa && (
+                          <p className="text-code text-secondary font-mono text-sm">
+                            Empresa: {project.empresa}
+                          </p>
+                        )}
+                      </div>
                     </div>
-                  )}
 
-                  <div className="pt-4 flex flex-col gap-2">
-                    {project.link && (
-                      <a
-                        href={project.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-tertiary hover:text-foreground transition-colors font-mono text-body-md tracking-wide"
-                      >
-                        <ExternalLink size={16} />
-                        {project.link.includes("github.com")
-                          ? "GitHub"
-                          : "Visitar sitio"}
-                      </a>
-                    )}
-                    {project.empresa && (
-                      <p className="text-code text-secondary font-mono">
-                        Empresa: {project.empresa}
-                      </p>
-                    )}
+                    <div className="relative aspect-video rounded-md overflow-hidden bg-card group/img">
+                      <Image
+                        src={project.image || "/placeholder.svg"}
+                        alt={`Vista previa del proyecto ${project.title}`}
+                        fill
+                        className="object-contain p-4 transition-transform duration-500 group-hover/img:scale-105"
+                      />
+                    </div>
                   </div>
-                </div>
-
-                <div
-                  className={`${
-                    index % 2 === 1 ? "md:col-start-1 md:row-start-1" : ""
-                  }`}
-                >
-                  <div className="relative aspect-video rounded-lg overflow-hidden border border-border/40 bg-card hover:border-tertiary/30 transition-all duration-500 group">
-                    <Image
-                      src={project.image || "/placeholder.svg"}
-                      alt={`Vista previa del proyecto ${project.title}`}
-                      fill
-                      className="object-contain p-4 transition-transform duration-500 group-hover:scale-105"
-                    />
-                  </div>
-                </div>
+                </Card>
               </article>
             );
           })}
