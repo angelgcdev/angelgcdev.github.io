@@ -33,6 +33,9 @@ export default function Contact() {
       className="bg-background scroll-mt-[10vh] py-20 flex items-center"
     >
       <div className="container mx-auto px-4 max-w-7xl">
+        <h2 className="text-primary font-mono text-label-md uppercase tracking-wider mb-8 lg:hidden">
+          Contacto
+        </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-6xl mx-auto">
           {contactInfo.map((info) => {
             const Icon = info.icon;

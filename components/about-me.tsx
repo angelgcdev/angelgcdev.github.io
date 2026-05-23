@@ -7,6 +7,9 @@ export default function AboutMe() {
       className="bg-background scroll-mt-[10vh] flex"
     >
       <div className="container mx-auto px-4 max-w-7xl">
+        <h2 className="text-primary font-mono text-label-md uppercase tracking-wider mb-8 lg:hidden">
+          Acerca de mí
+        </h2>
         <div className="flex flex-col gap-6">
             <Image 
               src="/images/perfil.jpg" 

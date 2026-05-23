@@ -18,6 +18,9 @@ export default function Skills() {
       className="bg-background scroll-mt-[10vh] py-20 flex items-center"
     >
       <div className="container mx-auto px-4 max-w-7xl">
+        <h2 className="text-primary font-mono text-label-md uppercase tracking-wider mb-8 lg:hidden">
+          Habilidades
+        </h2>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
           {skills.map((skill) => (
             <figure

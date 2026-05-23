@@ -12,6 +12,9 @@ export default function Languages() {
       className="bg-background pb-20 pt-4 scroll-mt-[10vh]"
     >
       <div className="container mx-auto px-4 max-w-7xl">
+        <h2 className="text-primary font-mono text-label-md uppercase tracking-wider mb-8 lg:hidden">
+          Idiomas
+        </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
           {languages.map((lang) => (
             <div

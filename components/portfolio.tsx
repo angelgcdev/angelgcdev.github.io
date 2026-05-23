@@ -50,6 +50,9 @@ export default function Portfolio() {
       className="bg-background scroll-mt-[10vh] py-20 flex items-center"
     >
       <div className="container mx-auto px-4 max-w-7xl">
+        <h2 className="text-primary font-mono text-label-md uppercase tracking-wider mb-8 lg:hidden">
+          Portafolio
+        </h2>
         <div className="space-y-24">
           {projects.map((project, index) => {
             const techList = project.tech
