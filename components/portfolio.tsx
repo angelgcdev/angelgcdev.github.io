@@ -1,13 +1,6 @@
 import Image from "next/image";
 import { ExternalLink } from "lucide-react";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 
@@ -53,6 +46,14 @@ const projects = [
   },
 ];
 
+function normalizeTechTag(tech: string) {
+  return tech.replace(/\s+/g, " ").trim();
+}
+
+function getProjectCtaLabel(link: string) {
+  return link.includes("github.com") ? "Ver codigo" : "Ver proyecto";
+}
+
 export default function Portfolio() {
   return (
     <section
@@ -63,49 +64,74 @@ export default function Portfolio() {
         <h2 className="text-primary font-mono text-label-md uppercase tracking-wider mb-8 lg:hidden">
           Portafolio
         </h2>
-        <div className="space-y-24">
-          {projects.map((project, index) => {
+        <div className="space-y-8 lg:space-y-10">
+          {projects.map((project) => {
             const techList = project.tech
               ? project.tech
                   .split(/[\n,]+/)
-                  .map((t) => t.trim())
+                  .map((t) => normalizeTechTag(t))
                   .filter((t) => t.length > 0)
               : [];
+            const uniqueTechList = [...new Set(techList)];
+            const visibleTech = uniqueTechList.slice(0, 4);
+            const extraTech = uniqueTechList.length - visibleTech.length;
 
             return (
-              <article key={project.number}>
-                <Card className="group border-none bg-surface-container shadow-none rounded-md transition-all duration-300 hover:-translate-y-1 hover:bg-surface-container-high overflow-hidden">
-                  <div className="grid md:grid-cols-2 gap-8 p-6 items-center">
-                    <div className="space-y-6">
-                      <div className="space-y-4">
-                        <h3 className="text-headline-md font-bold text-foreground font-sans tracking-tight transition-colors duration-300 group-hover:text-tertiary">
+              <article key={project.number} className="mx-auto max-w-[500px]">
+                <Card className="group overflow-hidden rounded-xl border-0 bg-surface-container p-4 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md md:p-6">
+                  <div className="grid gap-5 md:items-center md:gap-8">
+                    <div className="relative order-1 aspect-[16/9] max-h-52 overflow-hidden rounded-lg border border-outline/20 bg-card group/img md:mx-auto md:w-[85%]">
+                      <Image
+                        src={project.image || "/placeholder.svg"}
+                        alt={`Vista previa del proyecto ${project.title}`}
+                        fill
+                        className="object-cover transition-transform duration-500 lg:group-hover/img:scale-[1.02]"
+                      />
+                    </div>
+
+                    <div className="order-2 space-y-4 md:space-y-5">
+                      <p className="text-code text-xs font-mono uppercase tracking-wider text-secondary">
+                        Proyecto #{project.number}
+                        {project.empresa ? ` · ${project.empresa}` : ""}
+                      </p>
+
+                      <div className="space-y-3">
+                        <h3 className="text-xl font-bold text-foreground tracking-tight transition-colors duration-300 md:text-2xl md:group-hover:text-tertiary">
                           {project.title}
                         </h3>
-                        <p className="text-secondary leading-[1.6] text-body-md max-w-xl">
+                        <p className="text-secondary text-sm leading-relaxed line-clamp-4 md:text-body-md md:line-clamp-5">
                           {project.description}
                         </p>
                       </div>
-                      
-                      {techList.length > 0 && (
-                        <div className="flex flex-wrap gap-2">
-                          {techList.map((tech) => (
-                            <Badge
-                              key={tech}
-                              variant="secondary"
-                              className="font-mono text-code text-tertiary bg-tertiary/10 hover:bg-tertiary/20 border-none rounded-md"
-                            >
-                              {tech}
-                            </Badge>
-                          ))}
-                        </div>
-                      )}
-                      
-                      <div className="flex flex-col items-start gap-4 pt-2">
+
+                      <div className="space-y-3 pt-1 md:flex md:items-center md:justify-between md:gap-4 md:space-y-0">
+                        {visibleTech.length > 0 && (
+                          <div className="flex flex-wrap gap-2 md:flex-1">
+                            {visibleTech.map((tech) => (
+                              <Badge
+                                key={tech}
+                                variant="secondary"
+                                className="rounded-md border-none bg-tertiary/10 font-mono text-code text-tertiary hover:bg-tertiary/20"
+                              >
+                                {tech}
+                              </Badge>
+                            ))}
+                            {extraTech > 0 && (
+                              <Badge
+                                variant="secondary"
+                                className="rounded-md border-none bg-surface-container-high font-mono text-code text-secondary"
+                              >
+                                +{extraTech}
+                              </Badge>
+                            )}
+                          </div>
+                        )}
+
                         {project.link && (
                           <Button
                             asChild
-                            variant="outline"
-                            className="inline-flex items-center gap-1.5 border-primary text-primary bg-transparent hover:bg-primary/10 transition-colors font-mono text-label-md rounded-md h-auto py-2 px-4"
+                            variant="ghost"
+                            className="h-auto w-full justify-center gap-1.5 rounded-md bg-transparent px-4 py-2 font-mono text-label-md text-primary transition-colors hover:bg-primary/10 md:w-auto md:justify-start"
                           >
                             <a
                               href={project.link}
@@ -113,27 +139,11 @@ export default function Portfolio() {
                               rel="noopener noreferrer"
                             >
                               <ExternalLink size={16} />
-                              {project.link.includes("github.com")
-                                ? "GitHub"
-                                : "Visitar sitio"}
+                              {getProjectCtaLabel(project.link)}
                             </a>
                           </Button>
                         )}
-                        {project.empresa && (
-                          <p className="text-code text-secondary font-mono text-sm">
-                            Empresa: {project.empresa}
-                          </p>
-                        )}
                       </div>
-                    </div>
-
-                    <div className="relative aspect-video rounded-md overflow-hidden bg-card group/img">
-                      <Image
-                        src={project.image || "/placeholder.svg"}
-                        alt={`Vista previa del proyecto ${project.title}`}
-                        fill
-                        className="object-contain p-4 transition-transform duration-500 group-hover/img:scale-105"
-                      />
                     </div>
                   </div>
                 </Card>
