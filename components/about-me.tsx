@@ -8,13 +8,30 @@ export default function AboutMe() {
           Acerca de mí
         </h2>
         <div className="flex flex-col md:flex-row lg:flex-col gap-12 items-center max-w-2xl mx-auto">
-          <Image
-            src="/images/perfil.jpg"
-            alt="Luis Angel Gutierrez Cantuta"
-            width={1200}
-            height={800}
-            className="md:w-1/3 h-auto lg:w-full lg:mb-6 rounded-xl object-contain md:object-cover mb-0"
-          />
+          <div className="relative md:w-1/3 lg:w-full">
+            <Image
+              src="/images/perfil.webp"
+              alt="Luis Angel Gutierrez Cantuta"
+              width={1200}
+              height={800}
+              className="
+      rounded-xl
+      object-cover
+      brightness-90
+      contrast-110
+    "
+            />
+
+            <div
+              className="
+      absolute inset-0
+      rounded-xl
+      bg-tertiary/10
+      mix-blend-soft-light
+    "
+            />
+          </div>
+
           <div className="space-y-4 text-secondary text-body-md leading-relaxed max-w-2xl flex-1 lg:mx-auto">
             <p>
               Soy Egresado de la carrera de Ingeniería de Sistemas de la
