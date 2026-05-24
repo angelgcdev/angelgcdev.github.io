@@ -98,7 +98,7 @@ export default function Portfolio() {
                         <h3 className="text-xl font-bold text-foreground tracking-tight transition-colors duration-300 md:text-2xl md:group-hover:text-tertiary">
                           {project.title}
                         </h3>
-                        <p className="text-secondary text-sm leading-relaxed line-clamp-4 md:text-body-md md:line-clamp-5">
+                        <p className="text-secondary text-label-md leading-relaxed line-clamp-4 md:text-body-md md:line-clamp-5">
                           {project.description}
                         </p>
                       </div>

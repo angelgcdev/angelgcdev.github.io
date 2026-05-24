@@ -3,6 +3,7 @@
 import Sidebar from "@/components/sidebar";
 import Spotlight from "@/components/spotlight";
 import AboutMe from "@/components/about-me";
+import Experience from "@/components/experience";
 import Portfolio from "@/components/portfolio";
 import Skills from "@/components/skills";
 import Languages from "@/components/languages";
@@ -17,6 +18,7 @@ export default function Home() {
           <Sidebar />
           <main id="content" className="lg:w-1/2 space-y-24 py-12 lg:py-24">
             <AboutMe />
+            <Experience />
             <Portfolio />
             <Skills />
             <Languages />
