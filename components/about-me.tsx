@@ -2,23 +2,20 @@ import Image from "next/image";
 
 export default function AboutMe() {
   return (
-    <section
-      id="aboutme"
-      className="bg-background scroll-mt-[10vh] flex"
-    >
+    <section id="aboutme" className="bg-background scroll-mt-[10vh] flex">
       <div className="container mx-auto px-4 max-w-7xl">
         <h2 className="text-primary font-mono text-label-md uppercase tracking-wider mb-8 lg:hidden">
           Acerca de mí
         </h2>
-        <div className="flex flex-row lg:flex-col gap-12 items-center">
-            <Image 
-              src="/images/perfil.jpg" 
-              alt="Luis Angel Gutierrez Cantuta" 
-              width={1200} 
-              height={800} 
-                className="w-1/3 h-auto lg:w-full lg:mb-6 rounded-xl object-cover mb-0"
-            />
-           <div className="space-y-4 text-secondary text-body-md leading-relaxed max-w-2xl flex-1 lg:mx-auto">
+        <div className="flex flex-col md:flex-row lg:flex-col gap-12 items-center max-w-2xl mx-auto">
+          <Image
+            src="/images/perfil.jpg"
+            alt="Luis Angel Gutierrez Cantuta"
+            width={1200}
+            height={800}
+            className="md:w-1/3 h-auto lg:w-full lg:mb-6 rounded-xl object-contain md:object-cover mb-0"
+          />
+          <div className="space-y-4 text-secondary text-body-md leading-relaxed max-w-2xl flex-1 lg:mx-auto">
             <p>
               Soy Egresado de la carrera de Ingeniería de Sistemas de la
               Universidad Pública de El Alto. He participado en actividades

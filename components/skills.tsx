@@ -21,11 +21,11 @@ export default function Skills() {
         <h2 className="text-primary font-mono text-label-md uppercase tracking-wider mb-8 lg:hidden">
           Habilidades
         </h2>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-2xl mx-auto">
           {skills.map((skill) => (
             <figure
               key={skill.name}
-              className="flex flex-col items-center gap-4 p-8 bg-card/50 text-card-foreground rounded-md transition-all duration-500 hover:bg-card"
+              className="flex flex-col items-center gap-4 p-4 bg-card/50 text-card-foreground rounded-md transition-all duration-500 hover:bg-card"
             >
               <div className="relative w-16 h-16">
                 <Image

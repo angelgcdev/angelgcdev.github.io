@@ -6,7 +6,6 @@ import AboutMe from "@/components/about-me";
 import Portfolio from "@/components/portfolio";
 import Skills from "@/components/skills";
 import Languages from "@/components/languages";
-import Contact from "@/components/contact";
 import Footer from "@/components/footer";
 
 export default function Home() {
@@ -21,7 +20,6 @@ export default function Home() {
             <Portfolio />
             <Skills />
             <Languages />
-            <Contact />
             <Footer />
           </main>
         </div>

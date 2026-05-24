@@ -77,7 +77,7 @@ export default function Portfolio() {
             const extraTech = uniqueTechList.length - visibleTech.length;
 
             return (
-              <article key={project.number} className="mx-auto max-w-[500px]">
+              <article key={project.number} className="mx-auto max-w-2xl">
                 <Card className="group overflow-hidden rounded-xl border-0 bg-surface-container p-4 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md md:p-6">
                   <div className="grid gap-5 md:items-center md:gap-8">
                     <div className="relative order-1 aspect-[16/9] max-h-52 overflow-hidden rounded-lg border border-outline/20 bg-card group/img md:mx-auto md:w-[85%]">
