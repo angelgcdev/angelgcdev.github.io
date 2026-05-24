@@ -23,8 +23,7 @@ const projects = [
       "Aplicación web fullstack desarrollada con Next.js para la exhibición y gestión de productos tejidos a mano (ropa para bebés y amigurumis). Incluye una landing page pública para clientes y un panel privado con autenticación que permite al administrador gestionar productos, los cuales se reflejan en tiempo real en el sitio público.",
     tech: "Next.js, React, Tailwind CSS, Auth, Fullstack",
     link: "https://francia-crochet.vercel.app/",
-    image:
-      "https://res.cloudinary.com/dngkwtctt/image/upload/v1769115924/francia-crocket-web_1_oscgdi.png",
+    image: "/proyects-images/francia-crochet.webp",
   },
   {
     number: 3,
@@ -80,12 +79,12 @@ export default function Portfolio() {
               <article key={project.number} className="mx-auto max-w-2xl">
                 <Card className="group overflow-hidden rounded-xl border-0 bg-surface-container p-4 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md md:p-6">
                   <div className="grid gap-5 md:items-center md:gap-8">
-                    <div className="relative order-1 aspect-[16/9] max-h-52 overflow-hidden rounded-lg border border-outline/20 bg-card group/img md:mx-auto md:w-[85%]">
+                    <div className="relative order-1 aspect-video overflow-hidden rounded-lg border border-outline/20 bg-card group/img md:mx-auto md:w-full">
                       <Image
                         src={project.image || "/placeholder.svg"}
                         alt={`Vista previa del proyecto ${project.title}`}
                         fill
-                        className="object-cover transition-transform duration-500 lg:group-hover/img:scale-[1.02]"
+                        className="object-contain transition-transform duration-500"
                       />
                     </div>
 
