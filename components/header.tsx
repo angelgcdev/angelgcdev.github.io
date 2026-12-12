@@ -67,7 +67,7 @@ export default function Header() {
           aria-expanded={menuOpen}
           aria-controls="site-nav"
           onClick={() => setMenuOpen(!menuOpen)}
-          className="inline-flex min-h-11 items-center gap-2 border border-tertiary/50 px-3 text-sm hover:bg-tertiary/10 md:hidden"
+          className="inline-flex min-h-11 items-center gap-2 rounded-md bg-card/75 px-3 text-sm hover:bg-tertiary/15 md:hidden"
         >
           {menuOpen ? (
             <X size={17} aria-hidden="true" />
@@ -102,7 +102,7 @@ export default function Header() {
             href="#contact"
             aria-current={activeSection === "contact" ? "location" : undefined}
             onClick={() => setMenuOpen(false)}
-            className="inline-flex min-h-11 items-center gap-2 self-start border border-tertiary/50 px-3 text-sm font-semibold text-tertiary underline-offset-6 transition-colors hover:bg-tertiary/10 focus-visible:outline-2 focus-visible:outline-tertiary aria-[current=location]:bg-tertiary/10 aria-[current=location]:underline md:self-auto"
+            className="inline-flex min-h-11 items-center gap-2 self-start rounded-md bg-tertiary/10 px-3 text-sm font-semibold text-tertiary underline-offset-6 transition-colors hover:bg-tertiary/20 focus-visible:outline-2 focus-visible:outline-tertiary aria-[current=location]:bg-tertiary/20 aria-[current=location]:underline md:self-auto"
           >
             Contacto <ArrowUpRight size={15} aria-hidden="true" />
           </a>

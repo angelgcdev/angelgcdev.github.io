@@ -24,7 +24,7 @@ export default function ProjectImagePreview({ src, alt, active = true, screensho
           type="button"
           aria-label={`${label}: ${alt}`}
           tabIndex={active ? undefined : -1}
-          className="group/preview relative block size-full cursor-zoom-in outline-none focus-visible:ring-2 focus-visible:ring-tertiary focus-visible:ring-inset"
+          className="group/preview relative block size-full cursor-zoom-in focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-tertiary"
         >
           <Image
             src={src}
@@ -34,7 +34,7 @@ export default function ProjectImagePreview({ src, alt, active = true, screensho
             sizes="(max-width: 639px) 85vw, (max-width: 1023px) 42vw, 325px"
             className="pointer-events-none object-contain"
           />
-          <span className="absolute top-2 right-2 inline-flex min-h-8 items-center gap-1.5 rounded-sm border border-tertiary/40 bg-background/95 px-2 text-xs font-semibold text-tertiary group-hover/preview:bg-tertiary group-hover/preview:text-background">
+          <span className="absolute top-2 right-2 inline-flex min-h-8 items-center gap-1.5 rounded-sm bg-background/95 px-2 text-xs font-semibold text-tertiary group-hover/preview:bg-tertiary group-hover/preview:text-background">
             {label}<Maximize2 size={14} aria-hidden="true" />
           </span>
         </button>
@@ -43,7 +43,7 @@ export default function ProjectImagePreview({ src, alt, active = true, screensho
         <Dialog.Overlay className="fixed inset-0 z-50 bg-black/85" />
         <Dialog.Content
           aria-describedby={undefined}
-          className="fixed top-1/2 left-1/2 z-50 flex h-[min(86dvh,54rem)] w-[calc(100%-1rem)] max-w-6xl -translate-1/2 flex-col rounded-md border border-tertiary/35 bg-background p-2 shadow-2xl sm:p-4"
+          className="fixed top-1/2 left-1/2 z-50 flex h-[min(86dvh,54rem)] w-[calc(100%-1rem)] max-w-6xl -translate-1/2 flex-col rounded-md bg-background p-2 shadow-2xl sm:p-4"
           onKeyDown={(event) => {
             if (total < 2 || (event.key !== "ArrowLeft" && event.key !== "ArrowRight")) return;
             event.preventDefault();

@@ -9,8 +9,7 @@ export default function Hero() {
       className="relative isolate grid scroll-mt-24 items-center gap-9 pb-12 pt-14 sm:pt-16 md:min-h-[33rem] md:grid-cols-[1.14fr_0.86fr] lg:min-h-[37rem] lg:gap-12"
     >
       <div className="@container min-w-0">
-        <p className="mb-5 flex items-center gap-3 text-xs font-semibold tracking-[0.24em] text-tertiary uppercase sm:mb-6">
-          <span aria-hidden="true" className="h-px w-6 bg-tertiary" />
+        <p className="mb-5 text-xs font-semibold tracking-[0.24em] text-tertiary uppercase sm:mb-6">
           Desarrollador de Software
         </p>
         <h1

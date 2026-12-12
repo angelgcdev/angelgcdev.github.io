@@ -45,9 +45,9 @@ export default function Experience() {
   return (
     <section id="experience" className="scroll-mt-28">
       <SectionTitle>Experiencia</SectionTitle>
-      <ol className="ml-2 space-y-5 border-l border-tertiary/35 pl-5 sm:pl-8">
+      <ol className="space-y-5">
         {experiences.map(({ period, title, description, technologies }) => (
-          <li key={title} className="relative grid gap-3 bg-[linear-gradient(90deg,#17346272,transparent_92%)] p-5 before:absolute before:top-7 before:-left-[1.6rem] before:size-2 before:rounded-full before:bg-tertiary before:shadow-[0_0_14px_#5eece3] sm:p-7 sm:before:top-9 sm:before:-left-[2.35rem] lg:grid-cols-[12rem_1fr]">
+          <li key={title} className="grid gap-3 rounded-lg bg-card/50 p-5 sm:p-7 lg:grid-cols-[12rem_1fr]">
             <p className="text-sm font-semibold text-tertiary">{period}</p>
             <div>
               <h3 className="text-xl font-semibold tracking-tight sm:text-2xl">{title}</h3>
