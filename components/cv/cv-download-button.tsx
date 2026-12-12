@@ -4,7 +4,7 @@ import { Check, Download, LoaderCircle, RotateCcw } from "lucide-react";
 import { useEffect, useState, type MouseEvent } from "react";
 import { cvPdfFileName, cvPdfUrl } from "@/lib/cv-presentation";
 
-const icons = { idle: Download, generating: LoaderCircle, ready: Check, error: RotateCcw };
+const icons = { idle: Download, downloading: LoaderCircle, ready: Check, error: RotateCcw };
 
 export function CvDownloadButton({ className, iconFirst = false, label = "Descargar CV" }: {
   className: string;
@@ -12,9 +12,9 @@ export function CvDownloadButton({ className, iconFirst = false, label = "Descar
   label?: string;
 }) {
   const [status, setStatus] = useState<keyof typeof icons>("idle");
-  const busy = status === "generating";
+  const busy = status === "downloading";
   const Icon = icons[status];
-  const text = { idle: label, generating: "Generando PDF…", ready: "PDF listo", error: "Reintentar" };
+  const text = { idle: label, downloading: "Descargando PDF…", ready: "PDF listo", error: "Reintentar" };
 
   useEffect(() => {
     if (status !== "ready") return;
@@ -25,11 +25,11 @@ export function CvDownloadButton({ className, iconFirst = false, label = "Descar
   async function download(event: MouseEvent<HTMLAnchorElement>) {
     event.preventDefault();
     if (busy) return;
-    setStatus("generating");
+    setStatus("downloading");
     try {
-      const response = await fetch(cvPdfUrl, { cache: "no-store" });
+      const response = await fetch(cvPdfUrl);
       if (!response.ok || !response.headers.get("content-type")?.startsWith("application/pdf")) {
-        throw new Error("No se pudo generar el PDF.");
+        throw new Error("No se pudo descargar el PDF.");
       }
       const file = await response.blob();
       if (!file.size) throw new Error("El PDF está vacío.");

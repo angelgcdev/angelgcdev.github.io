@@ -1,16 +1,12 @@
 import type { NextConfig } from "next";
+import { cvPdfUrl } from "./lib/cv-presentation";
 
 const nextConfig: NextConfig = {
-  serverExternalPackages: ["playwright-core", "@sparticuz/chromium"],
-  outputFileTracingIncludes: {
-    "/cv/saar/pdf": [
-      "./node_modules/@sparticuz/chromium/bin/*.br",
-    ],
-  },
   async redirects() {
     const redirects = [
-      { source: "/documentos/CV-ANGELGCDEV.pdf", destination: "/cv/saar/pdf", permanent: true },
-      { source: "/documentos/CV-Luis-Angel-Gutierrez-Cantuta-SAAR.pdf", destination: "/cv/saar/pdf", permanent: true },
+      { source: "/cv/saar/pdf", destination: cvPdfUrl, permanent: false },
+      { source: "/documentos/CV-ANGELGCDEV.pdf", destination: cvPdfUrl, permanent: false },
+      { source: "/documentos/CV-Luis-Angel-Gutierrez-Cantuta-SAAR.pdf", destination: cvPdfUrl, permanent: false },
     ];
     if (process.env.NODE_ENV !== "development") {
       redirects.push({ source: "/cv/saar", destination: "/", permanent: false });
