@@ -5,10 +5,6 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     "/cv/saar/pdf": [
       "./node_modules/@sparticuz/chromium/bin/*.br",
-      "./public/images/cv/*.png",
-      "./public/images/perfil-cv.png",
-      "./public/images/grid-cells.svg",
-      "./public/images/grain.svg",
     ],
   },
   async redirects() {

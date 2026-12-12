@@ -1,17 +1,23 @@
 import { cvPdfFileName } from "@/lib/cv-presentation";
 import { join } from "node:path";
-import type { Page } from "playwright-core";
+import type { Browser, Page } from "playwright-core";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
+
+let chromiumExecutable: Promise<string> | undefined;
 
 async function launchOptions() {
   if (process.platform !== "linux" || process.env.CV_BROWSER) {
     return { channel: process.env.CV_BROWSER || "chrome" };
   }
   const { default: chromium } = await import("@sparticuz/chromium");
-  return { args: chromium.args, executablePath: await chromium.executablePath() };
+  chromiumExecutable ??= chromium.executablePath().catch((error: unknown) => {
+    chromiumExecutable = undefined;
+    throw error;
+  });
+  return { args: chromium.args, executablePath: await chromiumExecutable };
 }
 
 // Serve the prerendered HTML and its local assets directly, without a second
@@ -23,26 +29,33 @@ async function loadProductionPreview(page: Page) {
     if (url.origin !== origin) return route.abort();
     const path = url.pathname;
     let file: string;
-    if (path === "/cv/saar") file = ".next/server/app/cv/saar.html";
+    if (path === "/cv/saar") file = "build/cv-render/saar.html";
     else if (/^\/_next\/static\/(chunks|media)\/[\w.-]+\.(css|woff2)$/.test(path)) {
-      file = path.replace("/_next/", ".next/");
+      file = path.replace("/_next/", "build/cv-render/");
     } else if (/^\/images\/(cv\/)?[\w-]+\.(png|svg)$/.test(path)) {
-      file = `public${path}`;
+      file = `build/cv-render${path}`;
     } else return route.abort();
-    await route.fulfill({ path: join(process.cwd(), file) });
+    try {
+      await route.fulfill({ path: join(process.cwd(), file) });
+    } catch (error) {
+      console.error("No se pudo servir un archivo del CV:", file, error);
+      await route.abort();
+    }
   });
   return page.goto(`${origin}/cv/saar`, { waitUntil: "load" });
 }
 
 export async function GET() {
-  const { chromium } = await import("playwright-core");
-  const browser = await chromium.launch(await launchOptions());
+  let browser: Browser | undefined;
   try {
+    const { chromium } = await import("playwright-core");
+    browser = await chromium.launch(await launchOptions());
     const page = await browser.newPage({
       viewport: { width: 816, height: 1056 },
       reducedMotion: "reduce",
       javaScriptEnabled: false,
     });
+    page.setDefaultTimeout(15_000);
     await page.emulateMedia({ media: "print" });
     const response = process.env.NODE_ENV === "production"
       ? await loadProductionPreview(page)
@@ -64,7 +77,13 @@ export async function GET() {
         "Cache-Control": "no-store",
       },
     });
+  } catch (error) {
+    console.error("No se pudo generar el PDF del CV:", error);
+    return Response.json({ error: "No se pudo generar el PDF del CV." }, {
+      status: 500,
+      headers: { "Cache-Control": "no-store" },
+    });
   } finally {
-    await browser.close();
+    await browser?.close().catch((error: unknown) => console.error("No se pudo cerrar Chromium:", error));
   }
 }
