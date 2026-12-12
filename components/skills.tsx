@@ -29,7 +29,7 @@ export default function Skills() {
               {image && <Image src={image} alt="" width={48} height={48} className={cn("size-8 object-contain", imageClass)} />}
               {Icon && <Icon aria-hidden="true" className="size-8 text-tertiary" />}
             </div>
-            <span className={cn("text-sm", featured ? "font-semibold text-tertiary" : "font-medium")}>
+            <span className={featured ? "font-semibold text-tertiary" : "font-medium"}>
               {name}
             </span>
           </li>

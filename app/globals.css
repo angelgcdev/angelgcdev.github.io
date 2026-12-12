@@ -97,11 +97,19 @@
   --color-tertiary-container: var(--tertiary-container);
   --color-on-tertiary-container: var(--on-tertiary-container);
 
-  --text-display: 80px;
-  --text-headline-lg: 48px;
-  --text-headline-md: 24px;
+  --text-display: 4rem;
+  --text-display--line-height: 4.5rem;
+  --text-headline-lg: 3rem;
+  --text-headline-lg--line-height: 3.5rem;
+  --text-section-lg: 2.5rem;
+  --text-section-lg--line-height: 3rem;
+  --text-section: 2rem;
+  --text-section--line-height: 2.5rem;
+  --text-headline-md: 1.5rem;
+  --text-headline-md--line-height: 2rem;
   --text-body-lg: 20px;
-  --text-body-md: 16px;
+  --text-body-md: 1rem;
+  --text-body-md--line-height: 1.5;
   --text-label-md: 14px;
   --text-code: 13px;
 

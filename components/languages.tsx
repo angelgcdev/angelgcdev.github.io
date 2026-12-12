@@ -12,8 +12,8 @@ export default function Languages() {
       <dl className="grid gap-4 sm:grid-cols-2">
         {languages.map(({ name, level }) => (
           <div key={name} className="flex flex-wrap items-center justify-between gap-3 bg-[linear-gradient(105deg,#17346280,transparent_95%)] p-5 sm:p-7">
-            <dt className="text-xl font-semibold tracking-tight">{name}</dt>
-            <dd className="bg-tertiary/8 px-3 py-1 text-sm text-tertiary">{level}</dd>
+            <dt className="text-headline-md font-semibold tracking-tight">{name}</dt>
+            <dd className="bg-tertiary/8 px-3 py-1 text-tertiary">{level}</dd>
           </div>
         ))}
       </dl>

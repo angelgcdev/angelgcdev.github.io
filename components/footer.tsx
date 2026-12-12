@@ -18,7 +18,7 @@ const socialLinks = [
 
 const whatsappMessage = "Hola, Luis Angel. Vi tu portafolio y me gustaría conversar contigo sobre una oportunidad de desarrollo de software.";
 const whatsappLink = `https://wa.me/59174903382?text=${encodeURIComponent(whatsappMessage)}`;
-const secondaryLinkClass = "inline-flex min-h-11 items-center gap-2 rounded-md bg-card/60 px-3 text-sm font-medium text-secondary transition-colors hover:bg-tertiary/10 hover:text-tertiary sm:px-4";
+const secondaryLinkClass = "inline-flex min-h-11 items-center gap-2 rounded-md bg-card/60 px-3 font-medium text-secondary transition-colors hover:bg-tertiary/10 hover:text-tertiary sm:px-4";
 
 export default function Footer() {
   return (
@@ -28,14 +28,14 @@ export default function Footer() {
     >
       <div className="mx-auto max-w-[79rem] px-5 pt-14 sm:px-8 sm:pt-20 lg:px-12">
         <SectionTitle>Contacto</SectionTitle>
-        <p className="max-w-lg text-lg leading-relaxed text-secondary sm:text-xl">
+        <p className="max-w-lg text-secondary sm:text-headline-md sm:leading-normal">
           ¿Tienes una oportunidad de desarrollo de software? Hablemos.
         </p>
         <a
           href={whatsappLink}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2.5 rounded-md bg-tertiary px-5 text-sm font-semibold text-background transition-colors hover:bg-tertiary-container active:bg-[#4bd9d2] sm:w-auto"
+          className="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2.5 rounded-md bg-tertiary px-5 font-semibold text-background transition-colors hover:bg-tertiary-container active:bg-[#4bd9d2] sm:w-auto"
         >
           <Image src="/images/whatsapp.svg" alt="" width={22} height={22} className="shrink-0" />
           Escríbeme por WhatsApp
@@ -69,7 +69,7 @@ export default function Footer() {
             </a>
           </li>
         </ul>
-        <p className="mt-12 py-6 text-sm text-secondary text-center">
+        <p className="mt-12 py-6 text-secondary text-center">
           © {new Date().getFullYear()} Luis Angel Gutierrez Cantuta
         </p>
       </div>

@@ -48,13 +48,13 @@ export default function Experience() {
       <ol className="space-y-5">
         {experiences.map(({ period, title, description, technologies }) => (
           <li key={title} className="grid gap-3 rounded-lg bg-card/50 p-5 sm:p-7 lg:grid-cols-[12rem_1fr]">
-            <p className="text-sm font-semibold text-tertiary">{period}</p>
+            <p className="font-semibold text-tertiary">{period}</p>
             <div>
-              <h3 className="text-xl font-semibold tracking-tight sm:text-2xl">{title}</h3>
-              <div className="mt-3 max-w-3xl space-y-2 text-sm leading-relaxed text-secondary sm:text-base">
+              <h3 className="text-headline-md font-semibold tracking-tight">{title}</h3>
+              <div className="mt-3 max-w-3xl space-y-2 text-secondary">
                 {description.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
               </div>
-              {technologies && <p className="mt-4 text-sm leading-relaxed text-tertiary">{technologies}</p>}
+              {technologies && <p className="mt-4 text-tertiary">{technologies}</p>}
             </div>
           </li>
         ))}

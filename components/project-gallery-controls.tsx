@@ -9,7 +9,7 @@ export default function ProjectGalleryControls({ current, total, previous, next,
       <button type="button" aria-label="Captura anterior" className={controlClass} disabled={disabled} onClick={previous}>
         <ChevronLeft size={18} aria-hidden="true" />
       </button>
-      <span aria-live="polite" className="text-xs tabular-nums text-secondary">
+      <span aria-live="polite" className="tabular-nums text-secondary">
         <span className="sr-only">Captura </span>{current + 1} / {total}
       </span>
       <button type="button" aria-label="Captura siguiente" className={controlClass} disabled={disabled} onClick={next}>

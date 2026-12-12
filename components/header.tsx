@@ -71,7 +71,7 @@ export default function Header() {
           aria-label="angelgcdev, inicio"
           aria-current={activeSection === "home" ? "location" : undefined}
           onClick={() => setMenuOpen(false)}
-          className="inline-flex min-h-11 shrink-0 items-center text-lg leading-none font-bold tracking-tight text-primary transition-colors hover:text-tertiary-container sm:text-xl"
+          className="inline-flex min-h-11 shrink-0 items-center text-headline-md font-bold tracking-tight text-primary transition-colors hover:text-tertiary-container"
         >
           <span>angel<span className="font-[family-name:ui-monospace,monospace] text-tertiary">gcdev</span></span>
         </a>
@@ -81,7 +81,7 @@ export default function Header() {
           aria-expanded={menuOpen}
           aria-controls="site-nav"
           onClick={() => setMenuOpen(!menuOpen)}
-          className="inline-flex min-h-11 items-center gap-2 rounded-md bg-card/75 px-3 text-sm hover:bg-tertiary/15 md:hidden"
+          className="inline-flex min-h-11 items-center gap-2 rounded-md bg-card/75 px-3 hover:bg-tertiary/15 md:hidden"
         >
           {menuOpen ? (
             <X size={17} aria-hidden="true" />
@@ -109,7 +109,7 @@ export default function Header() {
                 activeSection === sectionId ? "location" : undefined
               }
               onClick={() => setMenuOpen(false)}
-              className="flex min-h-11 items-center px-2 text-base text-secondary underline-offset-6 transition-colors hover:text-tertiary focus-visible:outline-2 focus-visible:outline-tertiary aria-[current=location]:text-tertiary aria-[current=location]:underline md:px-0"
+              className="flex min-h-11 items-center px-2 text-secondary underline-offset-6 transition-colors hover:text-tertiary focus-visible:outline-2 focus-visible:outline-tertiary aria-[current=location]:text-tertiary aria-[current=location]:underline md:px-0"
             >
               {label}
             </a>

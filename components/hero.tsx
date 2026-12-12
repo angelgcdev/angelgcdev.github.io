@@ -10,31 +10,31 @@ export default function Hero() {
       className="relative isolate grid scroll-mt-24 items-center gap-9 pb-12 pt-14 sm:pt-16 md:min-h-[33rem] md:grid-cols-[1.14fr_0.86fr] lg:min-h-[37rem] lg:gap-12"
     >
       <div className="@container min-w-0">
-        <p className="mb-5 text-xs font-semibold tracking-[0.24em] text-tertiary uppercase sm:mb-6">
+        <p className="mb-4 font-semibold tracking-[0.12em] text-tertiary uppercase sm:mb-6">
           Desarrollador de Software
         </p>
         <h1
           id="hero-title"
-          className="text-[clamp(2.35rem,11.4cqw,4.85rem)] leading-[1.02] font-bold tracking-[-0.06em]"
+          className="text-[clamp(2rem,12.3cqw,5rem)] leading-[1.02] font-bold tracking-[-0.06em]"
         >
           Luis Angel
-          <span className="mt-1 block">Gutierrez Cantuta</span>
+          <span className="block">Gutierrez Cantuta</span>
         </h1>
-        <p className="mt-6 max-w-[32rem] text-base leading-relaxed text-secondary sm:text-lg">
+        <p className="mt-6 max-w-[32rem] text-secondary">
           Desarrollo aplicaciones web con PHP y Laravel. Actualmente colaboro
           en un sistema de gestión de ventas e inventario en Importadora Miranda.
         </p>
         <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2">
           <a
             href="#portfolio"
-            className="inline-flex min-h-12 items-center gap-3 rounded-md bg-tertiary px-5 text-sm font-semibold text-background transition-colors hover:bg-[#a6fff9] active:bg-[#4bd9d2]"
+            className="inline-flex min-h-12 items-center gap-3 rounded-md bg-tertiary px-5 font-semibold text-background transition-colors hover:bg-[#a6fff9] active:bg-[#4bd9d2]"
           >
             Ver proyectos <ArrowDown size={16} aria-hidden="true" />
           </a>
           <a
             href={CV_DOWNLOAD_PATH}
             download
-            className="inline-flex min-h-12 items-center gap-2 text-sm font-semibold text-secondary underline decoration-secondary/45 underline-offset-4 transition-colors hover:text-tertiary"
+            className="inline-flex min-h-12 items-center gap-2 font-semibold text-secondary underline decoration-secondary/45 underline-offset-4 transition-colors hover:text-tertiary"
           >
             Descargar CV <Download size={15} aria-hidden="true" />
           </a>

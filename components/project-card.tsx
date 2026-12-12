@@ -21,28 +21,28 @@ export default function ProjectCard({
         </div>
       </div>
       <div className="flex flex-1 flex-col items-start p-5 sm:p-6 lg:p-7">
-        {company && <p className="mb-2 text-xs font-semibold tracking-wider text-tertiary uppercase">{company}</p>}
-        <h3 className="text-xl leading-snug font-semibold tracking-tight">{title}</h3>
+        {company && <p className="mb-2 font-semibold tracking-wide text-tertiary">{company}</p>}
+        <h3 className="text-headline-md font-semibold tracking-tight">{title}</h3>
         {notes && (
           <ul aria-label="Estado y acceso" className="mt-3 flex flex-wrap gap-2">
             {notes.map((note) => (
-              <li key={note} className="rounded-sm bg-muted/70 px-2 py-1 text-xs font-medium text-secondary">{note}</li>
+              <li key={note} className="rounded-sm bg-muted/70 px-2 py-1 font-medium text-secondary">{note}</li>
             ))}
           </ul>
         )}
-        <p className="mt-3 text-sm leading-relaxed text-secondary">{description}</p>
+        <p className="mt-3 text-secondary">{description}</p>
         <ul aria-label="Tecnologías" className="mt-5 flex flex-wrap gap-2 pb-6">
           {technologies.map((technology) => (
-            <li key={technology} className="bg-tertiary/8 px-2 py-1 text-xs text-tertiary">{technology}</li>
+            <li key={technology} className="bg-tertiary/8 px-2 py-1 text-tertiary">{technology}</li>
           ))}
         </ul>
         {contribution && (
           <details className="group/contribution mb-4 w-full rounded-md bg-card/65">
-            <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 rounded-md px-3 text-sm font-semibold text-tertiary hover:bg-tertiary/10 focus-visible:outline-2 focus-visible:outline-tertiary [&::-webkit-details-marker]:hidden">
+            <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 rounded-md px-3 font-semibold text-tertiary hover:bg-tertiary/10 focus-visible:outline-2 focus-visible:outline-tertiary [&::-webkit-details-marker]:hidden">
               Ver mi aporte <span className="sr-only">en {title}</span>
               <ChevronDown size={16} aria-hidden="true" className="group-open/contribution:rotate-180" />
             </summary>
-            <dl className="space-y-3 px-3 pt-1 pb-4 text-sm leading-relaxed">
+            <dl className="space-y-3 px-3 pt-1 pb-4">
               <div>
                 <dt className="font-semibold">Problema</dt>
                 <dd className="text-secondary">{contribution.challenge}</dd>
@@ -59,7 +59,7 @@ export default function ProjectCard({
           </details>
         )}
         {link && (
-          <a href={link} target="_blank" rel="noopener noreferrer" className="mt-auto inline-flex min-h-11 items-center gap-2 rounded-md bg-tertiary/10 px-3 text-sm font-semibold text-tertiary transition-colors hover:bg-tertiary/20">
+          <a href={link} target="_blank" rel="noopener noreferrer" className="mt-auto inline-flex min-h-11 items-center gap-2 rounded-md bg-tertiary/10 px-3 font-semibold text-tertiary transition-colors hover:bg-tertiary/20">
             {linkLabel ?? (link.includes("github.com") ? "Ver código" : "Visitar")}
             <span className="sr-only"> de {title}</span>
             <ArrowUpRight size={16} aria-hidden="true" />

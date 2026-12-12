@@ -9,7 +9,7 @@ export default function AboutMe() {
     >
       <div>
         <SectionTitle>Sobre mí</SectionTitle>
-        <p className="max-w-xl text-base leading-relaxed text-secondary sm:text-lg">
+        <p className="max-w-xl text-secondary">
           Soy egresado de Ingeniería de Sistemas de la Universidad Pública de El
           Alto. En mi pasantía en Importadora Miranda trabajo con PHP y Laravel
           en módulos de ventas, inventario y reportes. También tengo experiencia
