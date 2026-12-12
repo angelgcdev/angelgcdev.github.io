@@ -4,7 +4,12 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { NAV_ITEMS, SECTION_IDS } from "@/lib/navigation";
 
-const sectionSelectors = ["home", ...SECTION_IDS, "previous-projects", "contact"]
+const sectionSelectors = [
+  "home",
+  ...SECTION_IDS,
+  "previous-projects",
+  "contact",
+]
   .map((id) => `#${id}`)
   .join(", ");
 
@@ -28,11 +33,16 @@ export default function Header() {
         visibleSection = section.id;
       }
 
-      if (Math.ceil(window.scrollY + window.innerHeight) >= document.documentElement.scrollHeight) {
+      if (
+        Math.ceil(window.scrollY + window.innerHeight) >=
+        document.documentElement.scrollHeight
+      ) {
         visibleSection = "contact";
       }
 
-      setActiveSection(visibleSection === "previous-projects" ? "portfolio" : visibleSection);
+      setActiveSection(
+        visibleSection === "previous-projects" ? "portfolio" : visibleSection,
+      );
     }
 
     function scheduleUpdate() {
@@ -51,7 +61,10 @@ export default function Header() {
   }, []);
 
   return (
-    <header ref={header} className="sticky top-0 z-30 bg-[#071022]/65 backdrop-blur-[3px]">
+    <header
+      ref={header}
+      className="sticky top-0 z-30 bg-[#071022]/65 backdrop-blur-[3px]"
+    >
       <div className="relative mx-auto flex min-h-[4.5rem] max-w-[79rem] items-center justify-between gap-4 px-5 sm:px-8 lg:px-12">
         <a
           href="#home"
@@ -91,21 +104,15 @@ export default function Header() {
             <a
               key={sectionId}
               href={`#${sectionId}`}
-              aria-current={activeSection === sectionId ? "location" : undefined}
+              aria-current={
+                activeSection === sectionId ? "location" : undefined
+              }
               onClick={() => setMenuOpen(false)}
               className="flex min-h-11 items-center px-2 text-sm text-secondary underline-offset-6 transition-colors hover:text-tertiary focus-visible:outline-2 focus-visible:outline-tertiary aria-[current=location]:text-tertiary aria-[current=location]:underline md:px-0"
             >
               {label}
             </a>
           ))}
-          <a
-            href="#contact"
-            aria-current={activeSection === "contact" ? "location" : undefined}
-            onClick={() => setMenuOpen(false)}
-            className="inline-flex min-h-11 items-center gap-2 self-start rounded-md bg-tertiary/10 px-3 text-sm font-semibold text-tertiary underline-offset-6 transition-colors hover:bg-tertiary/20 focus-visible:outline-2 focus-visible:outline-tertiary aria-[current=location]:bg-tertiary/20 aria-[current=location]:underline md:self-auto"
-          >
-            Contacto <ArrowUpRight size={15} aria-hidden="true" />
-          </a>
         </nav>
       </div>
     </header>

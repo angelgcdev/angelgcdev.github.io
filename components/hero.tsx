@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { ArrowDown, Download } from "lucide-react";
+import { CV_DOWNLOAD_PATH } from "@/lib/navigation";
 
 export default function Hero() {
   return (
@@ -31,7 +32,7 @@ export default function Hero() {
             Ver proyectos <ArrowDown size={16} aria-hidden="true" />
           </a>
           <a
-            href="/documentos/CV-ANGELGCDEV.pdf"
+            href={CV_DOWNLOAD_PATH}
             download
             className="inline-flex min-h-12 items-center gap-2 text-sm font-semibold text-secondary underline decoration-secondary/45 underline-offset-4 transition-colors hover:text-tertiary"
           >
