@@ -20,9 +20,9 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 Inicia el servidor con `npm run dev -- --hostname 127.0.0.1` y abre [la vista previa del CV](http://127.0.0.1:3000/cv/saar). La página permite abrir y descargar el PDF en tamaño carta.
 
-Edita `lib/cv-saar.ts` para actualizar el contenido. En desarrollo, los botones del portafolio y de `/cv/saar` generan el PDF desde la misma página con los estilos de impresión en tamaño Carta. Se usa Chrome local mediante Playwright. Para usar Edge, configura `CV_BROWSER=msedge`.
+Edita `lib/cv-saar.ts` para actualizar el contenido. Cada descarga solicita un PDF nuevo a `/cv/saar/pdf` con los estilos de impresión en tamaño Carta. En desarrollo se usa Chrome local mediante Playwright. Para usar Edge, configura `CV_BROWSER=msedge`.
 
-Antes de publicar cambios al CV, ejecuta `npm run cv:pdf` con el servidor de desarrollo activo y guarda el PDF actualizado en Git. Producción sirve esa copia desde `public/documentos/` sin ejecutar un navegador. Si usas otro puerto, configura `PORT` en ambos comandos.
+Usa `npm run build` en producción para incluir el HTML, los estilos y las fuentes en la función de descarga. En Linux se usa Chromium empaquetado. Los cambios al CV se publican con el despliegue habitual. La ruta de vista previa solo está disponible en desarrollo.
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 

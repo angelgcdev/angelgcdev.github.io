@@ -1,7 +1,6 @@
 import { ArrowLeft } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
 import { CvDownload } from "@/components/cv/cv-download";
 import { CvPreview } from "@/components/cv/cv-preview";
 import { cvSaar } from "@/lib/cv-saar";
@@ -14,8 +13,6 @@ export const metadata: Metadata = {
 };
 
 export default function SaarCvPage() {
-  if (process.env.NODE_ENV !== "development") notFound();
-
   return (
     <main className={`${background.background} ${styles.page} min-h-screen px-4 pt-4 pb-12 sm:px-8 sm:pt-7 print:p-0`}>
       <div className="mx-auto max-w-[62rem]">
