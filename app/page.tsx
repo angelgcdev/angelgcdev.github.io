@@ -6,15 +6,12 @@ import Hero from "@/components/hero";
 import Languages from "@/components/languages";
 import Portfolio from "@/components/portfolio";
 import Skills from "@/components/skills";
-import TwinklingStars from "@/components/twinkling-stars";
+import Starfield from "@/components/starfield";
 
 export default function Home() {
   return (
     <div className="relative isolate bg-[#080f26]">
-      <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[radial-gradient(ellipse_at_72%_34%,#10203f,transparent_68%)]">
-        <div className="starfield absolute inset-0 opacity-[0.28] sm:opacity-[0.48]" />
-        <TwinklingStars />
-      </div>
+      <Starfield />
       <a href="#content" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-background focus:p-3">
         Saltar al contenido
       </a>
