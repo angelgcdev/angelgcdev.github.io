@@ -1,0 +1,30 @@
+.background {
+  background:
+    url("/images/grain.svg") repeat,
+    radial-gradient(ellipse 90% 65rem at 75% 0%, #1b3455, transparent);
+}
+
+.background :global(#home)::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  inset-block: 0;
+  left: 50%;
+  width: min(100vw, 100rem);
+  transform: translateX(-50%);
+  background:
+    linear-gradient(white 1px, transparent 1px) center / 48px 48px,
+    linear-gradient(90deg, white 1px, transparent 1px) center / 48px 48px;
+  opacity: 0.04;
+  mask-image: radial-gradient(ellipse 50% 35% at 50% 65%, black 35%, transparent);
+}
+
+@media (min-width: 48rem) {
+  .background :global(#home)::before {
+    mask-image:
+      radial-gradient(ellipse 38% 50% at 62% 50%, black 35%, transparent),
+      radial-gradient(ellipse 34% 58% at 18% 45%, transparent 40%, black);
+    mask-composite: intersect;
+  }
+}

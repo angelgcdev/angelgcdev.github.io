@@ -5,25 +5,25 @@
 
 :root,
 .dark {
-  --background: #080f2e;
-  --foreground: #f3f6ff;
-  --card: #10234c;
-  --card-foreground: #f3f6ff;
+  --background: #0f172a;
+  --foreground: #f8fafc;
+  --card: #1e293b;
+  --card-foreground: #f8fafc;
   --popover: #131b2e;
   --popover-foreground: #dae2fd;
   --primary: #ffffff;
   --primary-foreground: #2b3137;
-  --secondary: #afbed8;
+  --secondary: #b0bed3;
   --secondary-foreground: #233143;
-  --muted: #243458;
+  --muted: #334155;
   --muted-foreground: #c5c6cb;
   --accent: #222a3d;
   --accent-foreground: #dae2fd;
   --destructive: #ffb4ab;
   --destructive-foreground: #690005;
-  --border: #294974;
+  --border: #334155;
   --input: #44474a;
-  --ring: #5eece3;
+  --ring: #5eead4;
   --radius: 0.25rem;
 
   /* Surface and highlight tokens */
@@ -43,7 +43,7 @@
   --outline-variant: #44474a;
   --surface-tint: #c1c7cf;
 
-  --tertiary: #5eece3;
+  --tertiary: #5eead4;
   --on-tertiary: #082123;
   --tertiary-container: #c0fff9;
   --on-tertiary-container: #002b2b;
@@ -120,54 +120,13 @@
 
 }
 
-@theme inline {
-  --animate-sky-glimmer: sky-glimmer var(--glimmer-duration, 11s) ease-in-out var(--glimmer-delay, 0s) infinite;
-
-  @keyframes sky-glimmer {
-    0%, 34%, 72%, 100% { opacity: 0.34; }
-    16% { opacity: var(--glimmer-peak, 0.58); }
-    49% { opacity: 0.46; }
-    56% { opacity: 0.39; }
-    61% { opacity: 0.52; }
-  }
-}
-
-.starfield {
-  background:
-    radial-gradient(ellipse 38% 48% at 77% 38%, #0d94885c, transparent),
-    radial-gradient(ellipse 60% 65% at 6% 95%, #5b21b633, transparent),
-    radial-gradient(ellipse 80% 90% at 72% 25%, #10234c, transparent);
-}
-
-.starfield::before {
+.portrait::before {
   content: "";
   position: absolute;
-  inset: -12%;
+  inset: -25% -50%;
   background:
-    radial-gradient(ellipse 65% 55% at 47% 0%, transparent 56%, #0d94886b 91%, #5eece34d 98%, transparent 105%),
-    radial-gradient(ellipse 58% 60% at 42% 4%, transparent 68%, #5b21b673 94%, transparent 106%);
-  mask-image: linear-gradient(100deg, transparent 30%, black 68%);
-  transform: rotate(-12deg);
-  opacity: 0.65;
-  filter: blur(18px);
-}
-
-@media (min-width: 48rem) and (prefers-reduced-motion: no-preference) {
-  .starfield::before {
-    animation: aurora 22s ease-in-out infinite alternate;
-  }
-}
-
-@keyframes aurora {
-  to { transform: translate(3%, 5%) rotate(-5deg) scaleY(1.12); }
-}
-
-@media (max-width: 47.999rem) {
-  .starfield::before {
-    mask-image: linear-gradient(transparent 28%, black 60%);
-    transform: translateY(10%) rotate(-12deg);
-    opacity: 0.5;
-  }
+    radial-gradient(ellipse 45% 48% at 54% 44%, rgb(20 184 166 / 30%), transparent),
+    radial-gradient(ellipse 38% 36% at 38% 60%, rgb(99 102 241 / 14%), transparent);
 }
 
 @layer base {

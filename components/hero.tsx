@@ -15,7 +15,7 @@ export default function Hero() {
         </p>
         <h1
           id="hero-title"
-          className="text-[clamp(2rem,12.3cqw,5rem)] leading-[1.02] font-bold tracking-[-0.06em]"
+          className="text-[clamp(2rem,11.5cqw,4.5rem)] leading-[1.02] font-bold tracking-[-0.06em]"
         >
           Luis Angel
           <span className="block">Gutierrez Cantuta</span>
@@ -36,14 +36,14 @@ export default function Hero() {
           />
         </div>
       </div>
-      <div className="relative mx-auto aspect-[10/11] w-[86%] max-w-[23rem] overflow-hidden rounded-2xl bg-[#1b283f] md:w-full md:justify-self-end">
+      <div className="portrait relative mx-auto aspect-[10/11] w-[86%] max-w-[23rem] md:w-full md:justify-self-end">
         <Image
           src="/images/perfil-sobre-mi.webp"
           alt="Retrato de Luis Angel Gutierrez Cantuta"
           fill
           preload
           sizes="(max-width: 767px) min(86vw, 368px), (max-width: 1023px) 43vw, 368px"
-          className="object-cover object-top"
+          className="object-cover object-top [mask-image:linear-gradient(black_70%,transparent)]"
         />
       </div>
     </section>

@@ -22,10 +22,10 @@ export default function Skills() {
   return (
     <section id="skills" className="scroll-mt-28">
       <SectionTitle>Habilidades</SectionTitle>
-      <ul className="relative isolate grid grid-cols-2 gap-y-6 bg-[radial-gradient(ellipse_at_center,#14466a80,transparent_72%)] py-6 before:pointer-events-none before:absolute before:inset-x-0 before:top-[4rem] before:-z-10 before:h-18 before:-rotate-2 before:rounded-[50%] before:border-t before:border-[#65c6f4]/45 min-[420px]:grid-cols-4 sm:before:top-[4.5rem] lg:grid-cols-6">
+      <ul className="grid grid-cols-2 gap-y-8 py-6 min-[420px]:grid-cols-4 lg:grid-cols-6">
         {skills.map(({ name, image, imageClass, icon: Icon, featured }) => (
           <li key={name} className="flex flex-col items-center gap-4 p-2 text-center">
-            <div className="grid size-[4.25rem] place-items-center rounded-full bg-[radial-gradient(circle_at_40%_30%,#23657b,#111b42_72%)] shadow-[inset_0_0_16px_#5eece34a,0_0_24px_#5eece337] sm:size-20">
+            <div className="grid size-[4.25rem] place-items-center rounded-xl border bg-card sm:size-20">
               {image && <Image src={image} alt="" width={48} height={48} className={cn("size-8 object-contain", imageClass)} />}
               {Icon && <Icon aria-hidden="true" className="size-8 text-tertiary" />}
             </div>

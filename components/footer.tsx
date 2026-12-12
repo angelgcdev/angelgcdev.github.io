@@ -24,7 +24,7 @@ export default function Footer() {
   return (
     <footer
       id="contact"
-      className="scroll-mt-28 bg-[radial-gradient(ellipse_at_bottom_right,#11355c,transparent_68%)]"
+      className="scroll-mt-28 border-t"
     >
       <div className="mx-auto max-w-[79rem] px-4 pt-16 sm:px-8 sm:pt-20 lg:px-12 lg:pt-24">
         <SectionTitle>Contacto</SectionTitle>

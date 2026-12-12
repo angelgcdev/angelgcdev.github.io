@@ -63,7 +63,7 @@ export default function Header() {
   return (
     <header
       ref={header}
-      className="sticky top-0 z-30 bg-[#071022]/65 backdrop-blur-[3px]"
+      className="sticky top-0 z-30 bg-background/90 backdrop-blur-md"
     >
       <div className="relative mx-auto flex min-h-[4.5rem] max-w-[79rem] items-center justify-between gap-4 px-4 sm:px-8 lg:px-12">
         <a
