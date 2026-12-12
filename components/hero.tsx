@@ -44,7 +44,7 @@ export default function Hero() {
           fill
           preload
           sizes="(max-width: 767px) min(86vw, 368px), (max-width: 1023px) 43vw, 368px"
-          className={`${pixels.portraitFade} object-cover object-top`}
+          className="object-cover object-top [mask-image:linear-gradient(black_70%,transparent)]"
         />
       </div>
     </section>
