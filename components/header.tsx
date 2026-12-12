@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { NAV_ITEMS, SECTION_IDS } from "@/lib/navigation";
 
 const sectionSelectors = [
@@ -68,11 +68,12 @@ export default function Header() {
       <div className="relative mx-auto flex min-h-[4.5rem] max-w-[79rem] items-center justify-between gap-4 px-5 sm:px-8 lg:px-12">
         <a
           href="#home"
+          aria-label="angelgcdev, inicio"
           aria-current={activeSection === "home" ? "location" : undefined}
           onClick={() => setMenuOpen(false)}
-          className="inline-flex min-h-11 items-center gap-2.5 font-semibold tracking-tight hover:text-tertiary"
+          className="inline-flex min-h-11 shrink-0 items-center text-lg leading-none font-bold tracking-tight text-primary transition-colors hover:text-tertiary-container sm:text-xl"
         >
-          angelgcdev
+          <span>angel<span className="font-[family-name:ui-monospace,monospace] text-tertiary">gcdev</span></span>
         </a>
         <button
           ref={menuButton}
