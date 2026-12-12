@@ -1,4 +1,5 @@
 import Image from "next/image";
+import SectionTitle from "@/components/section-title";
 
 const skills = [
   { name: "HTML", image: "/images/html5.png" },
@@ -13,35 +14,18 @@ const skills = [
 
 export default function Skills() {
   return (
-    <section
-      id="skills"
-      className="bg-background scroll-mt-[10vh] py-20 flex items-center"
-    >
-      <div className="container mx-auto px-4 max-w-7xl">
-        <h2 className="text-primary font-mono text-label-md uppercase tracking-wider mb-8 lg:hidden">
-          Habilidades
-        </h2>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-2xl mx-auto">
-          {skills.map((skill) => (
-            <figure
-              key={skill.name}
-              className="flex flex-col items-center gap-4 p-4 bg-card/50 text-card-foreground rounded-md transition-all duration-500 hover:bg-card"
-            >
-              <div className="relative w-16 h-16">
-                <Image
-                  src={skill.image || "/placeholder.svg"}
-                  alt={skill.name}
-                  fill
-                  className="object-contain filter"
-                />
-              </div>
-              <figcaption className="text-foreground font-medium text-center text-label-md font-sans tracking-wide">
-                {skill.name}
-              </figcaption>
-            </figure>
-          ))}
-        </div>
-      </div>
+    <section id="skills" className="scroll-mt-28">
+      <SectionTitle>Habilidades</SectionTitle>
+      <ul className="relative isolate grid grid-cols-2 gap-y-6 bg-[linear-gradient(90deg,transparent,#14366188,transparent)] py-6 before:absolute before:inset-x-0 before:top-[4.15rem] before:-z-10 before:h-px before:bg-linear-to-r before:from-transparent before:via-tertiary/60 before:to-transparent min-[420px]:grid-cols-4 sm:before:top-[4.65rem] lg:grid-cols-8">
+        {skills.map((skill) => (
+          <li key={skill.name} className="flex flex-col items-center gap-5 px-2 py-2 text-center">
+            <div className="grid size-[4.25rem] place-items-center rounded-full border border-tertiary/65 bg-[radial-gradient(circle_at_40%_30%,#23657b,#111b42_72%)] ring-4 ring-[#427ab1]/25 shadow-[inset_0_0_16px_#5eece34a,0_0_24px_#5eece337] sm:size-20">
+              <Image src={skill.image} alt="" width={32} height={32} className="size-8 object-contain" />
+            </div>
+            <span className="text-sm font-medium">{skill.name}</span>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

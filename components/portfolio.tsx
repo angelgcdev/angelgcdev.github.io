@@ -1,8 +1,6 @@
 import Image from "next/image";
-import { ExternalLink } from "lucide-react";
-import { Card } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { ArrowUpRight } from "lucide-react";
+import SectionTitle from "@/components/section-title";
 
 const projects = [
   {
@@ -45,111 +43,47 @@ const projects = [
   },
 ];
 
-function normalizeTechTag(tech: string) {
-  return tech.replace(/\s+/g, " ").trim();
-}
-
-function getProjectCtaLabel(link: string) {
-  return link.includes("github.com") ? "Ver codigo" : "Ver proyecto";
-}
-
 export default function Portfolio() {
   return (
-    <section
-      id="portfolio"
-      className="bg-background scroll-mt-[10vh] py-20 flex items-center"
-    >
-      <div className="container mx-auto px-4 max-w-7xl">
-        <h2 className="text-primary font-mono text-label-md uppercase tracking-wider mb-8 lg:hidden">
-          Portafolio
-        </h2>
-        <div className="space-y-8 lg:space-y-10">
-          {projects.map((project) => {
-            const techList = project.tech
-              ? project.tech
-                  .split(/[\n,]+/)
-                  .map((t) => normalizeTechTag(t))
-                  .filter((t) => t.length > 0)
-              : [];
-            const uniqueTechList = [...new Set(techList)];
-            const visibleTech = uniqueTechList.slice(0, 4);
-            const extraTech = uniqueTechList.length - visibleTech.length;
+    <section id="portfolio" className="relative scroll-mt-28">
+      <SectionTitle>Proyectos</SectionTitle>
+      <div className="grid gap-x-5 gap-y-10 sm:grid-cols-2 sm:pt-6 lg:grid-cols-3 lg:gap-x-2 lg:gap-y-12">
+        {projects.map((project) => {
+          const technologies = [...new Set(project.tech.split(/[\n,]+/).map((tech) => tech.trim()).filter(Boolean))];
 
-            return (
-              <article key={project.number} className="mx-auto max-w-2xl">
-                <Card className="group overflow-hidden rounded-xl border-0 bg-surface-container p-4 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md md:p-6">
-                  <div className="grid gap-5 md:items-center md:gap-8">
-                    <div className="relative order-1 aspect-video overflow-hidden rounded-lg border border-outline/20 bg-card group/img md:mx-auto md:w-full">
-                      <Image
-                        src={project.image || "/placeholder.svg"}
-                        alt={`Vista previa del proyecto ${project.title}`}
-                        fill
-                        className="object-contain transition-transform duration-500"
-                      />
-                    </div>
-
-                    <div className="order-2 space-y-4 md:space-y-5">
-                      <p className="text-code text-xs font-mono uppercase tracking-wider text-secondary">
-                        Proyecto #{project.number}
-                        {project.empresa ? ` · ${project.empresa}` : ""}
-                      </p>
-
-                      <div className="space-y-3">
-                        <h3 className="text-xl font-bold text-foreground tracking-tight transition-colors duration-300 md:text-2xl md:group-hover:text-tertiary">
-                          {project.title}
-                        </h3>
-                        <p className="text-secondary text-label-md leading-relaxed line-clamp-4 md:text-body-md md:line-clamp-5">
-                          {project.description}
-                        </p>
-                      </div>
-
-                      <div className="space-y-3 pt-1 md:flex md:items-center md:justify-between md:gap-4 md:space-y-0">
-                        {visibleTech.length > 0 && (
-                          <div className="flex flex-wrap gap-2 md:flex-1">
-                            {visibleTech.map((tech) => (
-                              <Badge
-                                key={tech}
-                                variant="secondary"
-                                className="rounded-md border-none bg-tertiary/10 font-mono text-code text-tertiary hover:bg-tertiary/20"
-                              >
-                                {tech}
-                              </Badge>
-                            ))}
-                            {extraTech > 0 && (
-                              <Badge
-                                variant="secondary"
-                                className="rounded-md border-none bg-surface-container-high font-mono text-code text-secondary"
-                              >
-                                +{extraTech}
-                              </Badge>
-                            )}
-                          </div>
-                        )}
-
-                        {project.link && (
-                          <Button
-                            asChild
-                            variant="ghost"
-                            className="h-auto w-full justify-center gap-1.5 rounded-md bg-transparent px-4 py-2 font-mono text-label-md text-primary transition-colors hover:bg-primary/10 md:w-auto md:justify-start"
-                          >
-                            <a
-                              href={project.link}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                            >
-                              <ExternalLink size={16} />
-                              {getProjectCtaLabel(project.link)}
-                            </a>
-                          </Button>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                </Card>
-              </article>
-            );
-          })}
-        </div>
+          return (
+            <article key={project.number} className="group relative flex min-w-0 flex-col bg-[linear-gradient(180deg,#17305b66,transparent_82%)] lg:nth-2:-translate-y-8 lg:nth-2:bg-[linear-gradient(170deg,#235283,#19375f99_48%,transparent_100%)] lg:last:col-span-3 lg:last:mx-auto lg:last:grid lg:last:w-full lg:last:max-w-3xl lg:last:grid-cols-[0.9fr_1.1fr]">
+              <div className="relative isolate aspect-[5/4] bg-[radial-gradient(ellipse_at_center,#187f9c69,transparent_70%)] before:absolute before:inset-[15%] before:-rotate-12 before:rounded-[50%] before:border before:border-tertiary/20 lg:group-last:aspect-auto lg:group-last:min-h-56">
+                <div className="absolute inset-x-[9%] inset-y-[16%] overflow-hidden rounded-sm bg-[#0a1938] shadow-[0_8px_36px_#050d2999] motion-safe:transition-transform motion-safe:group-hover:-translate-y-1">
+                  <Image
+                    src={project.image}
+                    alt={`Captura de ${project.title}`}
+                    fill
+                    sizes="(max-width: 639px) 85vw, (max-width: 1023px) 42vw, 325px"
+                    className="object-contain"
+                  />
+                </div>
+              </div>
+              <div className="flex flex-1 flex-col items-start p-5 sm:p-6 lg:p-7">
+                {project.empresa && (
+                  <p className="mb-2 text-xs font-semibold tracking-wider text-tertiary uppercase">{project.empresa}</p>
+                )}
+                <h3 className="text-xl leading-snug font-semibold tracking-tight">{project.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-secondary">{project.description}</p>
+                <ul aria-label="Tecnologías" className="mt-5 flex flex-wrap gap-2 pb-6">
+                  {technologies.map((technology) => (
+                    <li key={technology} className="bg-tertiary/8 px-2 py-1 text-xs text-tertiary">{technology}</li>
+                  ))}
+                </ul>
+                <a href={project.link} target="_blank" rel="noopener noreferrer" className="mt-auto inline-flex min-h-11 items-center gap-2 border border-tertiary/45 px-3 text-sm font-semibold transition-colors hover:border-tertiary hover:bg-tertiary/10 hover:text-tertiary">
+                  {project.link.includes("github.com") ? "Ver código" : "Ver proyecto"}
+                  <span className="sr-only"> de {project.title}</span>
+                  <ArrowUpRight size={16} aria-hidden="true" />
+                </a>
+              </div>
+            </article>
+          );
+        })}
       </div>
     </section>
   );

@@ -1,3 +1,5 @@
+import SectionTitle from "@/components/section-title";
+
 const experiences = [
   {
     period: "2025",
@@ -29,74 +31,24 @@ const experiences = [
   },
 ];
 
-function parseTechnologies(technologies?: string) {
-  if (!technologies) return [];
-  return technologies
-    .split(",")
-    .map((item) => item.trim())
-    .filter((item) => item.length > 0);
-}
-
 export default function Experience() {
   return (
-    <section id="experience" className="bg-background scroll-mt-[10vh] py-20">
-      <div className="container mx-auto max-w-7xl px-4">
-        <h2 className="text-primary font-mono text-label-md uppercase tracking-wider mb-8 lg:hidden">
-          Experiencia
-        </h2>
-
-        <p className="mx-auto max-w-2xl text-secondary/90 text-body-md leading-relaxed mb-10">
-          A continuacion, se presentan algunos de los proyectos, practicas
-          profesionales y experiencias tecnicas desarrolladas en el area de
-          sistemas, automatizacion y soporte informatico.
-        </p>
-
-        <div className="mx-auto max-w-3xl flex flex-col gap-4">
-          {experiences.map((experience) => {
-            const technologies = parseTechnologies(experience.technologies);
-
-            return (
-              <article
-                key={`${experience.period}-${experience.title}`}
-                className="group transition-all duration-300 grid grid-cols-[1fr_3fr] gap-2 px-4 py-4 hover:bg-surface-container-low/40 rounded-md"
-              >
-                <p className="text-label-md font-mono uppercase tracking-wider text-secondary md:pt-1">
-                  {experience.period}
-                </p>
-                <div>
-                  <h3 className="text-xl font-bold tracking-tight text-foreground mb-4 md:text-2xl group-hover:text-tertiary transition-colors duration-300">
-                    {experience.title}
-                  </h3>
-
-                  <div className="space-y-3">
-                    {experience.description.map((paragraph) => (
-                      <p
-                        key={paragraph}
-                        className="text-secondary text-label-md leading-relaxed"
-                      >
-                        {paragraph}
-                      </p>
-                    ))}
-                  </div>
-
-                  {technologies.length > 0 && (
-                    <div className="mt-5 flex flex-wrap gap-2">
-                      {technologies.map((tech) => (
-                        <span
-                          key={tech}
-                          className="rounded-md bg-tertiary/10 px-3 py-1 font-mono text-code text-tertiary transition-colors hover:bg-tertiary/20"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              </article>
-            );
-          })}
-        </div>
-      </div>
+    <section id="experience" className="scroll-mt-28">
+      <SectionTitle>Experiencia</SectionTitle>
+      <ol className="ml-2 space-y-5 border-l border-tertiary/35 pl-5 sm:pl-8">
+        {experiences.map(({ period, title, description, technologies }) => (
+          <li key={title} className="relative grid gap-3 bg-[linear-gradient(90deg,#17346272,transparent_92%)] p-5 before:absolute before:top-7 before:-left-[1.6rem] before:size-2 before:rounded-full before:bg-tertiary before:shadow-[0_0_14px_#5eece3] sm:p-7 sm:before:top-9 sm:before:-left-[2.35rem] lg:grid-cols-[12rem_1fr]">
+            <p className="text-sm font-semibold text-tertiary">{period}</p>
+            <div>
+              <h3 className="text-xl font-semibold tracking-tight sm:text-2xl">{title}</h3>
+              <div className="mt-3 max-w-3xl space-y-2 text-sm leading-relaxed text-secondary sm:text-base">
+                {description.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+              </div>
+              {technologies && <p className="mt-4 text-sm leading-relaxed text-tertiary">{technologies}</p>}
+            </div>
+          </li>
+        ))}
+      </ol>
     </section>
   );
 }
