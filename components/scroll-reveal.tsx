@@ -20,6 +20,7 @@ export default function ScrollReveal() {
     const active = new Map<HTMLElement, ReturnType<typeof animate>>();
     const observer = new IntersectionObserver((entries) => {
       const groups = new Map<Element, number>();
+      const skillRows = new Set<number>();
       for (const entry of entries) {
         const item = entry.target as HTMLElement;
         if (entry.intersectionRatio < threshold || !item.hasAttribute("data-pending")) continue;
@@ -31,8 +32,9 @@ export default function ScrollReveal() {
         const index = groups.get(group) ?? 0;
         groups.set(group, index + 1);
         const direction = item.dataset.reveal as keyof typeof offset;
-        // Reveal skills in pairs so even a full grid starts within 600 ms.
-        const step = direction === "skill" ? Math.floor(index / 2) : index;
+        // Grid columns vary with the viewport. Cells on the same row enter together.
+        if (direction === "skill") skillRows.add(entry.boundingClientRect.top);
+        const step = direction === "skill" ? skillRows.size - 1 : index;
         const delay = Math.min(step, 5) * 0.12;
         const animation = animate(item, {
           opacity: [0, 1],

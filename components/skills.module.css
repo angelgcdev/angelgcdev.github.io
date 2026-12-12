@@ -1,0 +1,50 @@
+.cell {
+  background-color: rgb(255 255 255 / 1%);
+}
+
+.featured {
+  background-color: rgb(94 234 212 / 5%);
+}
+
+.cell::before,
+.cell::after {
+  content: "";
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: var(--tertiary);
+  opacity: 0;
+}
+
+.cell::before {
+  top: 12px;
+  left: 12px;
+}
+
+.cell::after {
+  right: 12px;
+  bottom: 12px;
+}
+
+.featured::before {
+  opacity: 1;
+  box-shadow: 8px 0 #5eead466, 0 8px #5eead499;
+}
+
+@media (hover: hover) {
+  .cell:hover {
+    background-color: rgb(94 234 212 / 10%);
+  }
+
+  .cell:hover::before,
+  .cell:hover::after {
+    opacity: 1;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .cell { transition: background-color 180ms ease-out; }
+  .cell::before, .cell::after { transition: opacity 180ms steps(3); }
+  .icon { transition: transform 180ms ease-out; }
+  .cell:hover .icon { transform: translateY(-4px); }
+}
