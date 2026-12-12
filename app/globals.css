@@ -131,15 +131,27 @@
 
 }
 
-@utility scroll-star {
-  --star-depth: calc(var(--star-progress, 0) * var(--star-progress, 0));
-  --star-travel: calc(0.12 + var(--star-depth) * 0.88);
-  opacity: clamp(0, min(calc(var(--star-progress, 0) * 5), calc((1 - var(--star-progress, 0)) * 4)), 0.86);
-  transform: translate3d(
-    calc(var(--star-x) * var(--star-travel)),
-    calc(var(--star-y) * var(--star-travel)),
-    0
-  ) scale(calc(0.55 + var(--star-depth) * 1.7));
+@theme inline {
+  --animate-sky-glimmer: sky-glimmer var(--glimmer-duration, 11s) ease-in-out var(--glimmer-delay, 0s) infinite;
+
+  @keyframes sky-glimmer {
+    0%, 10%, 43%, 100% { opacity: 0.14; }
+    24% { opacity: 1; }
+  }
+}
+
+@utility star-flare {
+  &::before, &::after {
+    @apply absolute top-1/2 left-1/2 -translate-1/2 content-[''];
+  }
+
+  &::before {
+    @apply h-px w-3.5 bg-linear-to-r from-transparent via-[#a5e9ff] to-transparent;
+  }
+
+  &::after {
+    @apply h-4 w-px bg-linear-to-b from-transparent via-[#a5e9ff] to-transparent;
+  }
 }
 
 @utility starfield {
