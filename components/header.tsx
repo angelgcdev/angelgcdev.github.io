@@ -109,7 +109,7 @@ export default function Header() {
                 activeSection === sectionId ? "location" : undefined
               }
               onClick={() => setMenuOpen(false)}
-              className="flex min-h-11 items-center px-2 text-sm text-secondary underline-offset-6 transition-colors hover:text-tertiary focus-visible:outline-2 focus-visible:outline-tertiary aria-[current=location]:text-tertiary aria-[current=location]:underline md:px-0"
+              className="flex min-h-11 items-center px-2 text-base text-secondary underline-offset-6 transition-colors hover:text-tertiary focus-visible:outline-2 focus-visible:outline-tertiary aria-[current=location]:text-tertiary aria-[current=location]:underline md:px-0"
             >
               {label}
             </a>
