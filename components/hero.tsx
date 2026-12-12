@@ -27,12 +27,13 @@ export default function Hero() {
         </div>
       </div>
       <div className="pointer-events-none relative -mx-4 mt-5 aspect-[4/3] md:mt-0 md:mr-0 md:-ml-[10%] lg:-mr-10">
-        <div className="absolute inset-x-[6%] inset-y-[-3%] rounded-full bg-[radial-gradient(ellipse_at_center,#1e5f9e66,transparent_73%)]" />
-        <div className="absolute inset-x-[9%] inset-y-[-4%] -rotate-18 rounded-[50%] border border-[#5d96e6]/25 shadow-[inset_0_0_45px_#2379f024,0_0_32px_#2379f021] after:absolute after:top-[15%] after:right-[11%] after:size-2 after:rounded-full after:border after:border-tertiary after:bg-[#142855] after:shadow-[0_0_12px_#5eece3]" />
-        <div className="absolute inset-x-[2%] inset-y-[17%] rotate-28 rounded-[50%] border border-dashed border-[#548fcb]/30" />
-        <div className="absolute inset-x-[15%] inset-y-[3%] rotate-45 rounded-[50%] border border-[#6c92ec]/20" />
-        <div className="absolute inset-x-0 top-[57%] h-px -rotate-19 bg-linear-to-r from-transparent via-tertiary/30 to-transparent" />
-        <div className="absolute top-1/2 left-1/2 aspect-square w-[66%] max-w-[25rem] -translate-1/2 overflow-hidden rounded-full shadow-[0_0_62px_#42aaf13d]">
+        <div className="absolute inset-x-[6%] inset-y-[-3%] rounded-full bg-[radial-gradient(ellipse_at_center,#1788bc66,transparent_72%)]" />
+        <div aria-hidden="true" className="absolute inset-0 motion-safe:animate-orbit-reveal">
+          <div className="absolute inset-x-[9%] inset-y-[-4%] -rotate-18 rounded-[50%] border border-[#65bdf6]/30" />
+          <div className="absolute inset-x-[2%] inset-y-[17%] hidden rotate-28 rounded-[50%] border border-dashed border-[#65bdf6]/30 md:block" />
+          <div className="absolute inset-x-[15%] inset-y-[3%] hidden rotate-45 rounded-[50%] border border-[#6c92ec]/20 md:block" />
+        </div>
+        <div className="absolute top-1/2 left-1/2 aspect-square w-[66%] max-w-[25rem] -translate-1/2 overflow-hidden rounded-full shadow-[0_0_58px_#42caff52,0_0_100px_#15599366]">
           <Image
             src="/images/perfil.webp"
             alt="Retrato de Luis Angel Gutierrez Cantuta"
@@ -43,7 +44,11 @@ export default function Hero() {
           />
           <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_55%,#0a153780)]" />
         </div>
-        <span className="absolute right-[16%] bottom-[12%] size-2 rounded-full border border-tertiary/80 bg-[#142855] shadow-[0_0_12px_#5eece3]" />
+        <div aria-hidden="true" className="absolute inset-0">
+          <span className="absolute top-[12%] right-[23%] size-1.5 rounded-full bg-[#cefaff] opacity-45 shadow-[0_0_12px_#5eece3] motion-safe:animate-star-twinkle motion-safe:[animation-delay:200ms]" />
+          <span className="absolute top-[37%] left-[13%] size-1 rounded-full bg-[#b2e7ff] opacity-45 shadow-[0_0_10px_#5eece3] motion-safe:animate-star-twinkle motion-safe:[animation-delay:480ms]" />
+          <span className="absolute right-[16%] bottom-[12%] size-1.5 rounded-full bg-[#cefaff] opacity-45 shadow-[0_0_12px_#5eece3] motion-safe:animate-star-twinkle motion-safe:[animation-delay:760ms]" />
+        </div>
       </div>
     </section>
   );

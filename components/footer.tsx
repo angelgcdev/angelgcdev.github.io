@@ -10,7 +10,7 @@ const socialLinks = [
 
 export default function Footer() {
   return (
-    <footer id="contact" className="scroll-mt-28 bg-[#0a1537] bg-[radial-gradient(ellipse_at_top_right,#183464,transparent_65%)]">
+    <footer id="contact" className="scroll-mt-28 bg-[radial-gradient(ellipse_at_bottom_right,#11355c,transparent_68%)]">
       <div className="mx-auto max-w-[79rem] px-5 pt-14 sm:px-8 sm:pt-20 lg:px-12">
         <SectionTitle>Contacto</SectionTitle>
         <ul className="flex flex-wrap gap-3">

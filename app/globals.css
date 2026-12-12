@@ -109,6 +109,75 @@
   --radius-md: 0.375rem;
   --radius-lg: 0.5rem;
   --radius-xl: 0.75rem;
+
+  --animate-orbit-reveal: orbit-reveal 600ms ease-out both;
+  --animate-star-twinkle: star-twinkle 850ms ease-in-out both;
+
+  @keyframes orbit-reveal {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes star-twinkle {
+    0%, 100% {
+      opacity: 0.45;
+      scale: 1;
+    }
+    48% {
+      opacity: 0.9;
+      scale: 1.35;
+    }
+  }
+
+}
+
+@utility scroll-star {
+  --star-depth: calc(var(--star-progress, 0) * var(--star-progress, 0));
+  --star-travel: calc(0.12 + var(--star-depth) * 0.88);
+  opacity: clamp(0, min(calc(var(--star-progress, 0) * 5), calc((1 - var(--star-progress, 0)) * 4)), 0.86);
+  transform: translate3d(
+    calc(var(--star-x) * var(--star-travel)),
+    calc(var(--star-y) * var(--star-travel)),
+    0
+  ) scale(calc(0.55 + var(--star-depth) * 1.7));
+}
+
+@utility starfield {
+  &::before, &::after {
+    @apply absolute inset-0 content-[''];
+  }
+
+  &::before {
+    background-size: 811px 419px;
+    background-image:
+      radial-gradient(circle at 18px 31px, #a7dfff 0.55px, transparent 1px),
+      radial-gradient(circle at 81px 278px, #7fbbf0 0.55px, transparent 1px),
+      radial-gradient(circle at 140px 114px, #96caed 0.55px, transparent 1px),
+      radial-gradient(circle at 232px 179px, #7fbbf0 0.55px, transparent 1px),
+      radial-gradient(circle at 349px 384px, #a7dfff 0.55px, transparent 1px),
+      radial-gradient(circle at 397px 61px, #96caed 0.55px, transparent 1px),
+      radial-gradient(circle at 462px 244px, #a7dfff 0.55px, transparent 1px),
+      radial-gradient(circle at 540px 332px, #7fbbf0 0.55px, transparent 1px),
+      radial-gradient(circle at 615px 145px, #96caed 0.55px, transparent 1px),
+      radial-gradient(circle at 718px 208px, #7fbbf0 0.55px, transparent 1px),
+      radial-gradient(circle at 774px 98px, #a7dfff 0.55px, transparent 1px);
+  }
+
+  &::after {
+    background-size: 997px 503px;
+    background-image:
+      radial-gradient(circle at 36px 183px, #bceaff 0.75px, transparent 1.4px),
+      radial-gradient(circle at 115px 438px, #89c8ff 0.65px, transparent 1.2px),
+      radial-gradient(circle at 196px 76px, #a1c9fb 0.75px, transparent 1.4px),
+      radial-gradient(circle at 285px 276px, #bceaff 0.65px, transparent 1.2px),
+      radial-gradient(circle at 362px 395px, #89c8ff 0.75px, transparent 1.4px),
+      radial-gradient(circle at 477px 38px, #a1c9fb 0.65px, transparent 1.2px),
+      radial-gradient(circle at 557px 227px, #bceaff 0.75px, transparent 1.4px),
+      radial-gradient(circle at 673px 117px, #89c8ff 0.65px, transparent 1.2px),
+      radial-gradient(circle at 782px 321px, #a1c9fb 0.75px, transparent 1.4px),
+      radial-gradient(circle at 909px 466px, #bceaff 0.65px, transparent 1.2px),
+      radial-gradient(circle at 956px 162px, #89c8ff 0.75px, transparent 1.4px);
+  }
 }
 
 @layer base {

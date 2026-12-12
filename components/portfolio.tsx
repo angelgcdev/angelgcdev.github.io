@@ -45,7 +45,7 @@ const projects = [
 
 export default function Portfolio() {
   return (
-    <section id="portfolio" className="relative scroll-mt-28">
+    <section id="portfolio" className="relative isolate scroll-mt-28 before:pointer-events-none before:absolute before:inset-x-[-12%] before:inset-y-[-4rem] before:-z-10 before:bg-[radial-gradient(ellipse_at_76%_27%,#15528350,transparent_47%),radial-gradient(ellipse_at_22%_70%,#112d6150,transparent_52%)] before:[mask-image:linear-gradient(transparent,black_16%,black_82%,transparent)]">
       <SectionTitle>Proyectos</SectionTitle>
       <div className="grid gap-x-5 gap-y-10 sm:grid-cols-2 sm:pt-6 lg:grid-cols-3 lg:gap-x-2 lg:gap-y-12">
         {projects.map((project) => {
@@ -54,7 +54,7 @@ export default function Portfolio() {
           return (
             <article key={project.number} className="group relative flex min-w-0 flex-col bg-[linear-gradient(180deg,#17305b66,transparent_82%)] lg:nth-2:-translate-y-8 lg:nth-2:bg-[linear-gradient(170deg,#235283,#19375f99_48%,transparent_100%)] lg:last:col-span-3 lg:last:mx-auto lg:last:grid lg:last:w-full lg:last:max-w-3xl lg:last:grid-cols-[0.9fr_1.1fr]">
               <div className="relative isolate aspect-[5/4] bg-[radial-gradient(ellipse_at_center,#187f9c69,transparent_70%)] before:absolute before:inset-[15%] before:-rotate-12 before:rounded-[50%] before:border before:border-tertiary/20 lg:group-last:aspect-auto lg:group-last:min-h-56">
-                <div className="absolute inset-x-[9%] inset-y-[16%] overflow-hidden rounded-sm bg-[#0a1938] shadow-[0_8px_36px_#050d2999] motion-safe:transition-transform motion-safe:group-hover:-translate-y-1">
+                <div className="absolute inset-x-[9%] inset-y-[16%] overflow-hidden rounded-sm bg-[#0a1938] shadow-[0_8px_36px_#050d2999] group-hover:shadow-[0_0_26px_#5eece34d,0_8px_36px_#050d2999] group-has-[:focus-visible]:shadow-[0_0_26px_#5eece34d,0_8px_36px_#050d2999] motion-safe:transition-[translate,box-shadow] motion-safe:duration-200 motion-safe:group-hover:-translate-y-1 motion-safe:group-has-[:focus-visible]:-translate-y-1">
                   <Image
                     src={project.image}
                     alt={`Captura de ${project.title}`}
