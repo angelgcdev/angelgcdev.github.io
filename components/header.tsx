@@ -1,7 +1,6 @@
 "use client";
 
 import { useRef, useState } from "react";
-import Image from "next/image";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { NAV_ITEMS } from "@/lib/navigation";
 

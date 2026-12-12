@@ -11,7 +11,7 @@ export default function Hero() {
       <div className="@container min-w-0">
         <p className="mb-5 flex items-center gap-3 text-xs font-semibold tracking-[0.24em] text-tertiary uppercase sm:mb-6">
           <span aria-hidden="true" className="h-px w-6 bg-tertiary" />
-          Ingeniero de Sistemas
+          Desarrollador de Software
         </p>
         <h1
           id="hero-title"
@@ -21,8 +21,8 @@ export default function Hero() {
           <span className="mt-1 block">Gutierrez Cantuta</span>
         </h1>
         <p className="mt-6 max-w-[32rem] text-base leading-relaxed text-secondary sm:text-lg">
-          Desarrollo aplicaciones web full stack y automatizo procesos con
-          Next.js, NestJS y PostgreSQL.
+          Desarrollo aplicaciones web con PHP y Laravel. Actualmente colaboro
+          en un sistema de gestión de ventas e inventario en Importadora Miranda.
         </p>
         <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2">
           <a

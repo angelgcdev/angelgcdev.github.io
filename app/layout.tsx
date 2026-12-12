@@ -15,9 +15,9 @@ const firaSans = Fira_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Angel Gutierrez - Desarrollador Web",
+  title: "Angel Gutierrez | Desarrollador de Software",
   description:
-    "Hola mi nombre es Angel Gutierrez y este es mi portafolio personal",
+    "Portafolio de Angel Gutierrez, desarrollador web con experiencia en PHP, Laravel y sistemas de gestión de ventas e inventario.",
 };
 
 export default function RootLayout({

@@ -2,6 +2,16 @@ import SectionTitle from "@/components/section-title";
 
 const experiences = [
   {
+    period: "12 de octubre de 2026 – actualidad",
+    title: "Pasante de Desarrollo de Software | Importadora Miranda",
+    description: [
+      "Colaboro con el equipo de desarrollo en módulos de ventas e inventario, con funcionalidades de reserva de stock, consultas y reportes.",
+      "Desarrollo y mantengo APIs e integraciones para consultar existencias, actualizar precios y dar seguimiento a pedidos. Trabajo con ramas y pull requests en GitHub.",
+      "Finalización prevista a inicios de enero de 2027.",
+    ],
+    technologies: "PHP, Laravel 11, Git y GitHub.",
+  },
+  {
     period: "2025",
     title: "Proyecto de Grado | Importadora Miranda",
     description: [
