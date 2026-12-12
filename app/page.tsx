@@ -10,7 +10,7 @@ import Starfield from "@/components/starfield";
 
 export default function Home() {
   return (
-    <div className="relative isolate bg-[#080f26]">
+    <div className="relative isolate bg-[#050a18]">
       <Starfield />
       <a href="#content" className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-background focus:p-4">
         Saltar al contenido

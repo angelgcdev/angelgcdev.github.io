@@ -1,4 +1,5 @@
 import TwinklingStars from "@/components/twinkling-stars";
+import Spotlight from "@/components/spotlight";
 
 const clusters = [
   { x: 17, y: 32, width: 15, height: 24 },
@@ -35,7 +36,8 @@ const layers = [
 
 export default function Starfield() {
   return (
-    <div aria-hidden="true" className="starfield pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[radial-gradient(ellipse_at_72%_34%,#0e1b35,transparent_68%)]">
+    <div aria-hidden="true" className="starfield pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+      <Spotlight />
       {layers.map(({ size, shadows }) => (
         <span key={size} className={`absolute top-0 left-0 rounded-full ${size}`} style={{ boxShadow: shadows }} />
       ))}
