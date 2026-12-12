@@ -1,37 +1,45 @@
 import { cvHeadings } from "@/lib/cv-presentation";
 import type { Cv } from "@/types/cv";
+import pixels from "@/components/pixel-details.module.css";
 import { CvHeader } from "./cv-header";
 
-const headingClass = "mb-2.5 text-base leading-tight font-bold text-[#10234c] sm:text-lg";
+function CvHeading({ id, children }: { id: string; children: string }) {
+  return (
+    <h2 id={id} className="mb-4 flex items-center gap-3 text-xl font-bold tracking-tight text-foreground sm:text-2xl print:mb-2 print:text-lg">
+      <span aria-hidden="true" className={pixels.mark} />
+      {children}
+    </h2>
+  );
+}
 
 export function CvPreview({ cv }: { cv: Cv }) {
   return (
     <article
       aria-labelledby="cv-name"
-      className="overflow-hidden rounded-xl border border-border bg-white text-sm leading-relaxed text-slate-700 shadow-xl"
+      className="text-secondary leading-relaxed"
     >
       <CvHeader cv={cv} />
 
-      <div className="space-y-5 px-5 py-6 sm:space-y-6 sm:px-12 sm:py-8">
+      <div className="space-y-10 py-8 sm:space-y-12 sm:py-10 print:space-y-4 print:py-3">
         <section
           aria-labelledby="cv-profile"
-          className="rounded-r-md border-l-2 border-[#167e80] bg-[#f2f7fc] px-3.5 py-3 sm:px-4.5 sm:py-3.5"
+          className="bg-card px-5 py-6 sm:px-8 print:p-0"
         >
-          <h2 id="cv-profile" className={headingClass}>{cvHeadings.profile}</h2>
+          <CvHeading id="cv-profile">{cvHeadings.profile}</CvHeading>
           <p>{cv.profile}</p>
         </section>
 
         <section aria-labelledby="cv-experience">
-          <h2 id="cv-experience" className={headingClass}>{cvHeadings.experience}</h2>
-          <ol className="divide-y divide-slate-200">
+          <CvHeading id="cv-experience">{cvHeadings.experience}</CvHeading>
+          <ol className="space-y-3">
             {cv.experience.map(({ role, organization, period, details }) => (
-              <li key={`${organization}-${role}`} className="py-3.5 first:pt-0 last:pb-0">
+              <li key={`${organization}-${role}`} className="bg-card/75 px-5 py-6 sm:px-8 print:p-0">
                 <div className="grid items-baseline gap-x-4 sm:grid-cols-[minmax(0,1fr)_auto]">
-                  <h3 className="text-base leading-tight font-semibold text-[#10234c]">{organization}</h3>
-                  <p className="text-sm text-slate-600 sm:col-start-1">{role}</p>
-                  <p className="mt-0.5 text-xs text-slate-600 sm:col-start-2 sm:row-start-1 sm:mt-0">{period}</p>
+                  <h3 className="text-lg leading-tight font-semibold text-foreground">{organization}</h3>
+                  <p className="mt-1 text-sm text-tertiary sm:col-start-1">{role}</p>
+                  <p className="mt-0.5 text-sm text-secondary sm:col-start-2 sm:row-start-1 sm:mt-0">{period}</p>
                 </div>
-                <ul className="mt-2 list-disc space-y-0.5 pl-4 marker:text-slate-500">
+                <ul className="mt-3 list-[square] space-y-2 pl-5 marker:text-tertiary print:space-y-0">
                   {details.map((detail) => <li key={detail}>{detail}</li>)}
                 </ul>
               </li>
@@ -40,17 +48,17 @@ export function CvPreview({ cv }: { cv: Cv }) {
         </section>
 
         <section aria-labelledby="cv-education">
-          <h2 id="cv-education" className={headingClass}>{cvHeadings.education}</h2>
-          <p className="font-semibold text-[#10234c]">{cv.education.program}</p>
-          <p className="text-slate-600">{cv.education.institution} · {cv.education.status}</p>
+          <CvHeading id="cv-education">{cvHeadings.education}</CvHeading>
+          <p className="font-semibold text-foreground">{cv.education.program}</p>
+          <p className="mt-1 text-secondary">{cv.education.institution} · {cv.education.status}</p>
         </section>
 
         <section aria-labelledby="cv-skills">
-          <h2 id="cv-skills" className={headingClass}>{cvHeadings.skills}</h2>
-          <dl className="divide-y divide-slate-100">
+          <CvHeading id="cv-skills">{cvHeadings.skills}</CvHeading>
+          <dl className="divide-y divide-white/5 bg-card/75">
             {[...cv.skills, { label: "Idiomas", value: cv.languages }].map(({ label, value }) => (
-              <div key={label} className="grid gap-x-4 gap-y-0.5 py-1.5 first:pt-0 last:pb-0 sm:grid-cols-[11.5rem_minmax(0,1fr)]">
-                <dt className="font-semibold text-[#10234c]">{label}</dt>
+              <div key={label} className="grid gap-x-5 gap-y-1 px-5 py-4 sm:grid-cols-[13rem_minmax(0,1fr)] sm:px-8 print:px-0 print:py-1">
+                <dt className="font-semibold text-tertiary">{label}</dt>
                 <dd>{value}</dd>
               </div>
             ))}
