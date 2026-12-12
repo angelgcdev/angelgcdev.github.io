@@ -1,0 +1,67 @@
+.pixel-logo {
+  font: 700 clamp(1.5rem, 2.4vw, 1.875rem) var(--font-pixel), monospace;
+}
+
+.pixel-button {
+  clip-path: polygon(
+    0 8px, 4px 8px, 4px 4px, 8px 4px, 8px 0,
+    calc(100% - 8px) 0, calc(100% - 8px) 4px, calc(100% - 4px) 4px, calc(100% - 4px) 8px, 100% 8px,
+    100% calc(100% - 8px), calc(100% - 4px) calc(100% - 8px), calc(100% - 4px) calc(100% - 4px),
+    calc(100% - 8px) calc(100% - 4px), calc(100% - 8px) 100%, 8px 100%,
+    8px calc(100% - 4px), 4px calc(100% - 4px), 4px calc(100% - 8px), 0 calc(100% - 8px)
+  );
+}
+
+.pixel-button:focus-visible {
+  clip-path: none;
+}
+
+.pixel-heading::after {
+  content: "";
+  display: inline-block;
+  width: 0.125em;
+  height: 0.125em;
+  margin-left: 0.32em;
+  vertical-align: 0.22em;
+  background: #fde68a;
+  box-shadow: 0 -0.125em var(--tertiary), 0 0.125em var(--tertiary),
+    -0.125em 0 var(--tertiary), 0.125em 0 var(--tertiary);
+}
+
+.portrait::after {
+  content: "";
+  position: absolute;
+  inset: -4% -12% -8%;
+  background: url("/images/pixels.svg") center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+
+@media (pointer: fine) {
+  .pixel-page {
+    cursor: url("/images/pointer.svg") 2 2, auto;
+  }
+  .pixel-page :is(a, button:enabled, summary) {
+    cursor: pointer;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pixel-button {
+    transition: translate 150ms steps(2), background-color 150ms steps(3), color 150ms steps(3);
+  }
+  .pixel-button:hover {
+    translate: 0 -2px;
+  }
+  .pixel-button:active {
+    translate: 0 1px;
+  }
+  .typing-hand {
+    animation: type-key 500ms steps(2) alternate infinite;
+  }
+  .typing-hand + .typing-hand {
+    animation-delay: -500ms;
+  }
+  @keyframes type-key {
+    to { transform: translateY(1px); }
+  }
+}

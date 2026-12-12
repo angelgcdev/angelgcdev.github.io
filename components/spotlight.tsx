@@ -1,37 +1,42 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef } from "react";
 
 export default function Spotlight() {
-  const [position, setPosition] = useState({ x: 0, y: 0 });
-  const [opacity, setOpacity] = useState(0);
+  const light = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      setPosition({ x: e.clientX, y: e.clientY });
-      setOpacity(1);
+    const element = light.current;
+    if (!element) return;
+
+    const enabled = window.matchMedia(
+      "(min-width: 48rem) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)"
+    );
+    const hide = () => { element.style.opacity = "0"; };
+    const move = (event: MouseEvent) => {
+      element.style.transform = `translate3d(${event.clientX}px, ${event.clientY}px, 0)`;
+      element.style.opacity = "1";
+    };
+    const sync = () => {
+      hide();
+      if (enabled.matches) window.addEventListener("mousemove", move);
+      else window.removeEventListener("mousemove", move);
     };
 
-    const handleMouseLeave = () => {
-      setOpacity(0);
-    };
-
-    window.addEventListener("mousemove", handleMouseMove);
-    document.addEventListener("mouseleave", handleMouseLeave);
-
+    sync();
+    enabled.addEventListener("change", sync);
+    document.addEventListener("mouseleave", hide);
     return () => {
-      window.removeEventListener("mousemove", handleMouseMove);
-      document.removeEventListener("mouseleave", handleMouseLeave);
+      enabled.removeEventListener("change", sync);
+      window.removeEventListener("mousemove", move);
+      document.removeEventListener("mouseleave", hide);
     };
   }, []);
 
   return (
     <div
-      className="pointer-events-none fixed inset-0 z-30 transition-opacity duration-300 hidden lg:block"
-      style={{
-        background: `radial-gradient(600px at ${position.x}px ${position.y}px, rgba(177, 138, 255, 0.05), transparent 80%)`,
-        opacity,
-      }}
+      ref={light}
+      className="absolute -top-80 -left-80 size-160 bg-[radial-gradient(closest-side,#5eece314,transparent)] opacity-0 transition-opacity duration-200"
     />
   );
 }

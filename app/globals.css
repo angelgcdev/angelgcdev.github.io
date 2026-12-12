@@ -5,25 +5,25 @@
 
 :root,
 .dark {
-  --background: #080f2e;
-  --foreground: #f3f6ff;
-  --card: #10234c;
-  --card-foreground: #f3f6ff;
+  --background: #0f172a;
+  --foreground: #f8fafc;
+  --card: #1e293b;
+  --card-foreground: #f8fafc;
   --popover: #131b2e;
   --popover-foreground: #dae2fd;
   --primary: #ffffff;
   --primary-foreground: #2b3137;
-  --secondary: #afbed8;
+  --secondary: #b0bed3;
   --secondary-foreground: #233143;
-  --muted: #243458;
+  --muted: #334155;
   --muted-foreground: #c5c6cb;
   --accent: #222a3d;
   --accent-foreground: #dae2fd;
   --destructive: #ffb4ab;
   --destructive-foreground: #690005;
-  --border: #294974;
+  --border: #334155;
   --input: #44474a;
-  --ring: #5eece3;
+  --ring: #5eead4;
   --radius: 0.25rem;
 
   /* Surface and highlight tokens */
@@ -43,7 +43,7 @@
   --outline-variant: #44474a;
   --surface-tint: #c1c7cf;
 
-  --tertiary: #5eece3;
+  --tertiary: #5eead4;
   --on-tertiary: #082123;
   --tertiary-container: #c0fff9;
   --on-tertiary-container: #002b2b;
@@ -120,13 +120,14 @@
 
 }
 
-@theme inline {
-  --animate-sky-glimmer: sky-glimmer var(--glimmer-duration, 11s) ease-in-out var(--glimmer-delay, 0s) infinite;
-
-  @keyframes sky-glimmer {
-    0%, 10%, 43%, 100% { opacity: 0.2; }
-    24% { opacity: 0.9; }
-  }
+.portrait::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: -25% -50%;
+  background:
+    radial-gradient(ellipse 45% 48% at 54% 44%, rgb(20 184 166 / 30%), transparent),
+    radial-gradient(ellipse 38% 36% at 38% 60%, rgb(99 102 241 / 14%), transparent);
 }
 
 @layer base {
