@@ -1,3 +1,4 @@
+import pixels from "./pixel-details.module.css";
 import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import { CvDownloadButton } from "@/components/cv/cv-download-button";
@@ -35,7 +36,7 @@ export default function Footer() {
           href={whatsappLink}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 bg-tertiary px-4 font-semibold text-background transition-colors hover:bg-tertiary-container active:bg-[#4bd9d2] sm:w-auto"
+          className={`${pixels.action} mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 bg-tertiary px-4 font-semibold text-background transition-colors hover:bg-tertiary-container active:bg-[#4bd9d2] sm:w-auto`}
         >
           <Image src="/images/whatsapp.svg" alt="" width={22} height={22} className="shrink-0" />
           Escríbeme por WhatsApp

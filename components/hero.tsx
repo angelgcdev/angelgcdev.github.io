@@ -1,3 +1,4 @@
+import pixels from "./pixel-details.module.css";
 import Image from "next/image";
 import { ArrowDown } from "lucide-react";
 import { CvDownloadButton } from "@/components/cv/cv-download-button";
@@ -27,7 +28,7 @@ export default function Hero() {
         <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2">
           <a
             href="#portfolio"
-            className="inline-flex min-h-12 items-center gap-2 bg-tertiary px-4 font-semibold text-background transition-colors hover:bg-[#a6fff9] active:bg-[#4bd9d2]"
+            className={`${pixels.action} inline-flex min-h-12 items-center gap-2 bg-tertiary px-4 font-semibold text-background transition-colors hover:bg-[#a6fff9] active:bg-[#4bd9d2]`}
           >
             Ver proyectos <ArrowDown size={16} aria-hidden="true" />
           </a>
@@ -43,7 +44,7 @@ export default function Hero() {
           fill
           preload
           sizes="(max-width: 767px) min(86vw, 368px), (max-width: 1023px) 43vw, 368px"
-          className="object-cover object-top [mask-image:linear-gradient(black_70%,transparent)]"
+          className={`${pixels.portraitFade} object-cover object-top`}
         />
       </div>
     </section>

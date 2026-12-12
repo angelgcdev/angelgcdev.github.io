@@ -14,9 +14,9 @@
   width: min(100vw, 100rem);
   transform: translateX(-50%);
   background:
-    linear-gradient(white 1px, transparent 1px) center / 48px 48px,
-    linear-gradient(90deg, white 1px, transparent 1px) center / 48px 48px;
-  opacity: 0.04;
+    url("/images/grid-cells.svg") center / 528px 432px,
+    linear-gradient(#ffffff0a 1px, transparent 1px) center / 48px 48px,
+    linear-gradient(90deg, #ffffff0a 1px, transparent 1px) center / 48px 48px;
   mask-image: radial-gradient(ellipse 50% 35% at 50% 65%, black 35%, transparent);
 }
 

@@ -1,3 +1,4 @@
+import pixels from "./pixel-details.module.css";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
 import Image from "next/image";
 import ProjectGallery from "@/components/project-gallery";
@@ -60,7 +61,7 @@ export default function ProjectCard({
         )}
         {link && (
           <div className="mt-auto pt-6">
-            <a href={link} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center gap-2 bg-tertiary/10 px-4 font-semibold text-tertiary transition-colors hover:bg-tertiary/20">
+            <a href={link} target="_blank" rel="noopener noreferrer" className={`${pixels.action} inline-flex min-h-12 items-center gap-2 bg-tertiary/10 px-4 font-semibold text-tertiary transition-colors hover:bg-tertiary/20`}>
               {linkLabel ?? (link.includes("github.com") ? "Ver código" : "Visitar")}
               <span className="sr-only"> de {title}</span>
               <ArrowUpRight size={16} aria-hidden="true" />

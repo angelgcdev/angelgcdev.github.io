@@ -1,5 +1,6 @@
 "use client";
 
+import pixels from "./pixel-details.module.css";
 import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { NAV_ITEMS, SECTION_IDS } from "@/lib/navigation";
@@ -73,6 +74,7 @@ export default function Header() {
           onClick={() => setMenuOpen(false)}
           className="inline-flex min-h-12 shrink-0 items-center text-headline-md font-bold tracking-tight text-primary transition-colors hover:text-tertiary-container"
         >
+          <span aria-hidden="true" className={pixels.brandMark} />
           <span>angel<span className="font-[family-name:ui-monospace,monospace] text-tertiary">gcdev</span></span>
         </a>
         <button

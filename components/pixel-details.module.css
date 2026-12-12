@@ -1,0 +1,54 @@
+.portraitFade {
+  mask: url("/images/portrait-fade.svg") center / 100% 100% no-repeat;
+}
+
+.mark {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  flex: none;
+  color: var(--tertiary);
+}
+
+.mark::before {
+  content: "";
+  display: block;
+  width: 6px;
+  height: 6px;
+  background: currentColor;
+  box-shadow: 9px 0 #5eead466, 0 9px #5eead499, 9px 9px currentColor;
+}
+
+.brandMark {
+  composes: mark;
+  margin-right: 10px;
+  transform: rotate(90deg);
+}
+
+.brandMark::before {
+  box-shadow: 9px 0 currentColor, 0 9px currentColor, 11px 11px #5eead480;
+}
+
+.action {
+  position: relative;
+  isolation: isolate;
+}
+
+.action::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgb(255 255 255 / 15%);
+  clip-path: inset(0 100% 0 0);
+}
+
+.action:is(:hover, :focus-visible)::before {
+  clip-path: inset(0);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .action::before {
+    transition: clip-path 180ms steps(8);
+  }
+}
