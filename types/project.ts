@@ -1,4 +1,21 @@
-import type { LucideIcon } from "lucide-react";
+export interface ProjectScreenshot {
+  src: string;
+  alt: string;
+}
+
+export interface ProjectImagePreviewProps extends ProjectScreenshot {
+  active?: boolean;
+  screenshots?: readonly ProjectScreenshot[];
+  index?: number;
+}
+
+export interface ProjectGalleryControlsProps {
+  current: number;
+  total: number;
+  previous: () => void;
+  next: () => void;
+  disabled?: boolean;
+}
 
 export interface Project {
   title: string;
@@ -7,5 +24,6 @@ export interface Project {
   company?: string;
   link?: string;
   image?: string;
-  icon?: LucideIcon;
+  screenshots?: readonly ProjectScreenshot[];
+  notes?: readonly string[];
 }
