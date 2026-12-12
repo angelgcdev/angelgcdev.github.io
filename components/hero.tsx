@@ -8,7 +8,7 @@ export default function Hero() {
     <section
       id="home"
       aria-labelledby="hero-title"
-      className="relative isolate grid scroll-mt-24 items-center gap-8 pb-16 pt-12 sm:pb-20 sm:pt-16 md:min-h-[33rem] md:grid-cols-[1.14fr_0.86fr] lg:min-h-[37rem] lg:gap-12 lg:pb-24"
+      className="relative isolate grid min-h-[calc(100svh-4.5rem)] content-center items-center gap-5 pt-6 pb-16 md:grid-cols-[1.14fr_0.86fr] md:gap-8 md:pt-12 md:pb-24 lg:gap-12"
     >
       <div className="@container min-w-0">
         <p className="mb-4 font-semibold tracking-[0.12em] text-tertiary uppercase sm:mb-6">
@@ -47,6 +47,15 @@ export default function Hero() {
           className="object-cover object-top [mask-image:linear-gradient(black_70%,transparent)]"
         />
       </div>
+      <a
+        href="#portfolio"
+        aria-label="Bajar a proyectos"
+        className="absolute bottom-2 left-1/2 grid size-12 -translate-x-1/2 place-items-center text-tertiary/75 hover:text-tertiary motion-safe:transition-transform motion-safe:hover:translate-y-1 md:bottom-5"
+      >
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 12 12" fill="currentColor">
+          <path d="M5 0h2v7h2V5h2v2H9v2H7v2H5V9H3V7H1V5h2v2h2z" />
+        </svg>
+      </a>
     </section>
   );
 }

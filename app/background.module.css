@@ -4,6 +4,23 @@
     radial-gradient(ellipse 90% 65rem at 75% 0%, #1b3455, transparent);
 }
 
+.sections > * {
+  scroll-margin-top: 4.5rem;
+}
+
+.sections > :not(:global(#home)) {
+  display: grid;
+  align-content: center;
+  padding-block: 2.5rem;
+}
+
+@media (min-width: 48rem) {
+  .sections > :not(:global(#home)) {
+    min-height: 100svh;
+    padding-block: 4rem;
+  }
+}
+
 .background :global(#home)::before {
   content: "";
   position: absolute;
@@ -26,20 +43,20 @@
   }
 
   .background :global(#home) > div {
-    animation: intro 500ms ease-out backwards;
+    animation: intro 700ms ease-out backwards;
   }
 
   .background :global(#home) > div:focus-within {
     animation-duration: 0s;
   }
 
-  .background :global(#home) > div:last-child {
-    animation-delay: 80ms;
+  .background :global(#home) > :global(.portrait) {
+    animation-delay: 120ms;
   }
 }
 
 @keyframes intro {
-  from { opacity: 0; transform: translateY(16px); }
+  from { opacity: 0; transform: translateY(32px); }
 }
 
 @media (min-width: 48rem) {

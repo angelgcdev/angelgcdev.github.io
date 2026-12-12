@@ -9,10 +9,19 @@ const sectionSelectors = [
   "home",
   ...SECTION_IDS,
   "previous-projects",
-  "contact",
 ]
   .map((id) => `#${id}`)
   .join(", ");
+
+const screens = [
+  ["home", "Inicio"],
+  ["portfolio", "Proyectos"],
+  ["experience", "Experiencia"],
+  ["previous-projects", "Proyectos anteriores"],
+  ["aboutme", "Sobre mí"],
+  ["skills", "Habilidades e idiomas"],
+  ["contact", "Contacto"],
+];
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -26,7 +35,7 @@ export default function Header() {
 
     function updateActiveSection() {
       frame = 0;
-      const activationLine = (header.current?.offsetHeight ?? 72) + 56;
+      const activationLine = Math.max((header.current?.offsetHeight ?? 72) + 56, window.innerHeight * 0.35);
       let visibleSection = "home";
 
       for (const section of sections) {
@@ -41,9 +50,7 @@ export default function Header() {
         visibleSection = "contact";
       }
 
-      setActiveSection(
-        visibleSection === "previous-projects" ? "portfolio" : visibleSection,
-      );
+      setActiveSection(visibleSection);
     }
 
     function scheduleUpdate() {
@@ -61,10 +68,13 @@ export default function Header() {
     };
   }, []);
 
+  const navSection = activeSection === "previous-projects" ? "portfolio" : activeSection;
+  const screen = activeSection === "languages" ? "skills" : activeSection;
+
   return (
     <header
       ref={header}
-      className="sticky top-0 z-30 bg-background/90 backdrop-blur-md"
+      className="sticky top-0 z-30 before:absolute before:inset-0 before:bg-background/90 before:backdrop-blur-md"
     >
       <div className="relative mx-auto flex min-h-[4.5rem] max-w-[79rem] items-center justify-between gap-4 px-4 sm:px-8 lg:px-12">
         <a
@@ -108,7 +118,7 @@ export default function Header() {
               key={sectionId}
               href={`#${sectionId}`}
               aria-current={
-                activeSection === sectionId ? "location" : undefined
+                navSection === sectionId ? "location" : undefined
               }
               onClick={() => setMenuOpen(false)}
               className="flex min-h-12 items-center px-2 text-secondary underline-offset-6 transition-colors hover:text-tertiary focus-visible:outline-2 focus-visible:outline-tertiary aria-[current=location]:text-tertiary aria-[current=location]:underline md:px-0"
@@ -118,6 +128,24 @@ export default function Header() {
           ))}
         </nav>
       </div>
+      <nav
+        aria-label="Accesos por sección"
+        className="fixed top-1/2 right-1 hidden -translate-y-1/2 flex-col xl:[@media(min-height:30rem)]:flex 2xl:right-5"
+      >
+        {screens.map(([id, label]) => (
+          <a
+            key={id}
+            href={`#${id}`}
+            aria-current={screen === id ? "location" : undefined}
+            className="group relative grid size-11 place-items-center text-secondary/50 hover:text-tertiary focus-visible:text-tertiary aria-[current=location]:text-tertiary"
+          >
+            <span className="pointer-events-none absolute right-full bg-background px-3 py-2 text-sm whitespace-nowrap text-foreground opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 motion-safe:transition-opacity">
+              {label}
+            </span>
+            <span className="size-2 bg-current group-aria-[current=location]:scale-150 motion-safe:transition-transform" />
+          </a>
+        ))}
+      </nav>
     </header>
   );
 }

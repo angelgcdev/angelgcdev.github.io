@@ -25,9 +25,9 @@ export default function Footer() {
   return (
     <footer
       id="contact"
-      className="scroll-mt-28"
+      className="grid scroll-mt-18 items-center py-10 md:min-h-[80svh]"
     >
-      <div className="mx-auto max-w-[79rem] px-4 pt-16 sm:px-8 sm:pt-20 lg:px-12 lg:pt-24">
+      <div className="mx-auto w-full max-w-[79rem] px-4 sm:px-8 lg:px-12">
         <SectionTitle>Contacto</SectionTitle>
         <p data-reveal="up" className="max-w-lg text-secondary sm:text-headline-md sm:leading-normal">
           ¿Tienes una oportunidad de desarrollo de software? Hablemos.

@@ -18,13 +18,13 @@ export default function Home() {
       <ScrollReveal />
       <Header />
       <main id="content" className="overflow-x-clip">
-        <div className="relative mx-auto max-w-[79rem] px-4 sm:px-8 lg:px-12">
+        <div className={`${styles.sections} relative mx-auto max-w-[79rem] px-4 sm:px-8 lg:px-12`}>
           <Hero />
-          <div className="grid grid-cols-1 gap-16 sm:gap-20 lg:gap-24">
-            <Portfolio />
-            <Experience />
-            <PreviousProjects />
-            <AboutMe />
+          <Portfolio />
+          <Experience />
+          <PreviousProjects />
+          <AboutMe />
+          <div className="flex flex-col gap-12 lg:gap-16">
             <Skills />
             <Languages />
           </div>

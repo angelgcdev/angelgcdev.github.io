@@ -43,7 +43,7 @@ const experiences = [
 
 export default function Experience() {
   return (
-    <section id="experience" className="scroll-mt-28">
+    <section id="experience">
       <SectionTitle>Experiencia</SectionTitle>
       <ol className="space-y-4 sm:space-y-6">
         {experiences.map(({ period, title, description, technologies }) => (

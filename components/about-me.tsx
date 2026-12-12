@@ -5,7 +5,7 @@ export default function AboutMe() {
   return (
     <section
       id="aboutme"
-      className="grid scroll-mt-28 items-center gap-8 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1fr)] lg:gap-16"
+      className="grid items-center gap-8 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1fr)] lg:gap-16"
     >
       <div>
         <SectionTitle>Sobre mí</SectionTitle>

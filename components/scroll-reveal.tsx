@@ -3,11 +3,12 @@
 import { animate } from "motion/mini";
 import { useEffect } from "react";
 
+const threshold = 0.2;
 const offset = {
-  up: "translateY(20px)",
-  left: "translateX(-20px)",
-  right: "translateX(20px)",
-  skill: "translateY(16px) scale(.96)",
+  up: "translateY(32px)",
+  left: "translateX(-32px)",
+  right: "translateX(32px)",
+  skill: "translateY(24px) scale(.96)",
 };
 
 export default function ScrollReveal() {
@@ -21,7 +22,7 @@ export default function ScrollReveal() {
       const groups = new Map<Element, number>();
       for (const entry of entries) {
         const item = entry.target as HTMLElement;
-        if (entry.intersectionRatio < 0.15 || !item.hasAttribute("data-pending")) continue;
+        if (entry.intersectionRatio < threshold || !item.hasAttribute("data-pending")) continue;
 
         observer.unobserve(item);
         delete item.dataset.pending;
@@ -30,18 +31,18 @@ export default function ScrollReveal() {
         const index = groups.get(group) ?? 0;
         groups.set(group, index + 1);
         const direction = item.dataset.reveal as keyof typeof offset;
-        // Reveal skills in pairs so even a full grid starts within 400 ms.
+        // Reveal skills in pairs so even a full grid starts within 600 ms.
         const step = direction === "skill" ? Math.floor(index / 2) : index;
-        const delay = Math.min(step, 5) * 0.08;
+        const delay = Math.min(step, 5) * 0.12;
         const animation = animate(item, {
           opacity: [0, 1],
           transform: [offset[direction], "none"],
-        }, { duration: 0.48, delay, ease: "easeOut" });
+        }, { duration: 0.7, delay, ease: "easeOut" });
 
         active.set(item, animation);
         animation.then(() => active.delete(item));
       }
-    }, { threshold: 0.15 });
+    }, { threshold });
 
     // Keep server-rendered content readable before hydration and without JS.
     const pending = Array.from(items).filter((item) =>
