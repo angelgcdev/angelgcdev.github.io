@@ -15,9 +15,9 @@ const firaSans = Fira_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Angel Gutierrez - Desarrollador Web",
+  title: "Angel Gutierrez | Desarrollador de Software",
   description:
-    "Hola mi nombre es Angel Gutierrez y este es mi portafolio personal",
+    "Portafolio de Angel Gutierrez, desarrollador web con experiencia en PHP, Laravel y sistemas de gestión de ventas e inventario.",
 };
 
 export default function RootLayout({
@@ -28,7 +28,7 @@ export default function RootLayout({
   return (
     <html lang="es" className={`${inter.variable} ${firaSans.variable} dark`}>
       <body
-        className="font-sans antialiased bg-background text-foreground tracking-normal leading-relaxed text-body-md"
+        className="font-sans antialiased bg-background text-foreground tracking-normal text-body-md"
       >
         {children}
       </body>

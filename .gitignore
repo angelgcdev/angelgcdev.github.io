@@ -17,6 +17,9 @@
 /.next/
 /out/
 
+# Local application CV and PDF
+/.local/
+
 # production
 /build
 

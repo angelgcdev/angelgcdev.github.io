@@ -1,139 +1,120 @@
 "use client";
 
-import { useState } from "react";
-import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
-import Image from "next/image";
+import { NAV_ITEMS, SECTION_IDS } from "@/lib/navigation";
+
+const sectionSelectors = [
+  "home",
+  ...SECTION_IDS,
+  "previous-projects",
+  "contact",
+]
+  .map((id) => `#${id}`)
+  .join(", ");
 
 export default function Header() {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("home");
+  const header = useRef<HTMLElement>(null);
+  const menuButton = useRef<HTMLButtonElement>(null);
 
-  const toggleMenu = () => {
-    setIsMenuOpen(!isMenuOpen);
-  };
+  useEffect(() => {
+    const sections = document.querySelectorAll<HTMLElement>(sectionSelectors);
+    let frame = 0;
 
-  const closeMenu = () => {
-    setIsMenuOpen(false);
-  };
+    function updateActiveSection() {
+      frame = 0;
+      const activationLine = (header.current?.offsetHeight ?? 72) + 56;
+      let visibleSection = "home";
+
+      for (const section of sections) {
+        if (section.getBoundingClientRect().top > activationLine) break;
+        visibleSection = section.id;
+      }
+
+      if (
+        Math.ceil(window.scrollY + window.innerHeight) >=
+        document.documentElement.scrollHeight
+      ) {
+        visibleSection = "contact";
+      }
+
+      setActiveSection(
+        visibleSection === "previous-projects" ? "portfolio" : visibleSection,
+      );
+    }
+
+    function scheduleUpdate() {
+      if (!frame) frame = window.requestAnimationFrame(updateActiveSection);
+    }
+
+    scheduleUpdate();
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate);
+
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
+    };
+  }, []);
 
   return (
-    <header className="h-16 md:h-[10vh] fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border/50">
-      <div className="flex items-center justify-between px-8 h-full max-w-7xl mx-auto w-full">
-        <div>
-          <Link
-            href="#home"
-            className="inline-block rounded-full transition-all duration-200 hover:scale-105 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-          >
-            <Image
-              src="/logo.svg"
-              alt="logo"
-              width={50}
-              height={50}
-              className="cursor-pointer"
-            />
-          </Link>
-        </div>
-
-        {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-8">
-          <Link
-            href="#aboutme"
-            className="group text-body-md font-mono text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1"
-          >
-            <span className="text-tertiary">01.</span>
-            <span className="font-sans">Acerca de mi</span>
-          </Link>
-          <Link
-            href="#portfolio"
-            className="group text-body-md font-mono text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1"
-          >
-            <span className="text-tertiary">02.</span>
-            <span className="font-sans">Portafolio</span>
-          </Link>
-          <Link
-            href="#skills"
-            className="group text-body-md font-mono text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1"
-          >
-            <span className="text-tertiary">03.</span>
-            <span className="font-sans">Habilidades</span>
-          </Link>
-          <Link
-            href="https://angelgcdev.github.io/experimentos-y-apuntes/"
-            target="_blank"
-            className="group text-body-md font-mono text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1"
-          >
-            <span className="text-tertiary">04.</span>
-            <span className="font-sans">Experimentos</span>
-          </Link>
-          <Link
-            href="#contact"
-            className="group text-body-md font-mono text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1"
-          >
-            <span className="text-tertiary">05.</span>
-            <span className="font-sans">Contáctame</span>
-          </Link>
-        </nav>
-
-        {/* Mobile Navigation Dropdown */}
-        <nav
-          className={`${
-            isMenuOpen ? "flex" : "hidden"
-          } md:hidden absolute top-full left-0 right-0 bg-background/95 backdrop-blur-sm flex-col gap-5 p-6 border-b border-border/50`}
+    <header
+      ref={header}
+      className="sticky top-0 z-30 bg-[#071022]/65 backdrop-blur-[3px]"
+    >
+      <div className="relative mx-auto flex min-h-[4.5rem] max-w-[79rem] items-center justify-between gap-4 px-4 sm:px-8 lg:px-12">
+        <a
+          href="#home"
+          aria-label="angelgcdev, inicio"
+          aria-current={activeSection === "home" ? "location" : undefined}
+          onClick={() => setMenuOpen(false)}
+          className="inline-flex min-h-12 shrink-0 items-center text-headline-md font-bold tracking-tight text-primary transition-colors hover:text-tertiary-container"
         >
-          <Link
-            href="#aboutme"
-            onClick={closeMenu}
-            className="text-body-md font-mono text-muted-foreground hover:text-foreground transition-colors flex items-center gap-2"
-          >
-            <span className="text-tertiary">01.</span>
-            <span className="font-sans">Acerca de mi</span>
-          </Link>
-          <Link
-            href="#portfolio"
-            onClick={closeMenu}
-            className="text-body-md font-mono text-muted-foreground hover:text-foreground transition-colors flex items-center gap-2"
-          >
-            <span className="text-tertiary">02.</span>
-            <span className="font-sans">Portafolio</span>
-          </Link>
-          <Link
-            href="#skills"
-            onClick={closeMenu}
-            className="text-body-md font-mono text-muted-foreground hover:text-foreground transition-colors flex items-center gap-2"
-          >
-            <span className="text-tertiary">03.</span>
-            <span className="font-sans">Habilidades</span>
-          </Link>
-          <Link
-            href="https://angelgcdev.github.io/experimentos-y-apuntes/"
-            onClick={closeMenu}
-            target="_blank"
-            className="text-body-md font-mono text-muted-foreground hover:text-foreground transition-colors flex items-center gap-2"
-          >
-            <span className="text-tertiary">04.</span>
-            <span className="font-sans">Experimentos y apuntes</span>
-          </Link>
-          <Link
-            href="#contact"
-            onClick={closeMenu}
-            className="text-body-md font-mono text-muted-foreground hover:text-foreground transition-colors flex items-center gap-2"
-          >
-            <span className="text-tertiary">05.</span>
-            <span className="font-sans">Contáctame</span>
-          </Link>
-        </nav>
-
+          <span>angel<span className="font-[family-name:ui-monospace,monospace] text-tertiary">gcdev</span></span>
+        </a>
         <button
-          onClick={toggleMenu}
-          className="md:hidden text-foreground hover:text-tertiary transition-colors"
-          aria-label="Toggle menu"
+          ref={menuButton}
+          type="button"
+          aria-expanded={menuOpen}
+          aria-controls="site-nav"
+          onClick={() => setMenuOpen(!menuOpen)}
+          className="inline-flex min-h-12 items-center gap-2 rounded-md bg-card/75 px-4 hover:bg-tertiary/15 md:hidden"
         >
-          {isMenuOpen ? (
-            <X className="w-7 h-7" />
+          {menuOpen ? (
+            <X size={17} aria-hidden="true" />
           ) : (
-            <Menu className="w-7 h-7" />
+            <Menu size={17} aria-hidden="true" />
           )}
+          Menú
         </button>
+        <nav
+          id="site-nav"
+          aria-label="Navegación principal"
+          onKeyDown={(event) => {
+            if (event.key === "Escape" && menuOpen) {
+              setMenuOpen(false);
+              menuButton.current?.focus();
+            }
+          }}
+          className={`${menuOpen ? "flex" : "hidden"} absolute inset-x-0 top-full flex-col gap-2 bg-background p-4 md:static md:flex md:flex-row md:items-center md:gap-4 md:bg-transparent md:p-0 lg:gap-6`}
+        >
+          {NAV_ITEMS.map(({ label, sectionId }) => (
+            <a
+              key={sectionId}
+              href={`#${sectionId}`}
+              aria-current={
+                activeSection === sectionId ? "location" : undefined
+              }
+              onClick={() => setMenuOpen(false)}
+              className="flex min-h-12 items-center px-2 text-secondary underline-offset-6 transition-colors hover:text-tertiary focus-visible:outline-2 focus-visible:outline-tertiary aria-[current=location]:text-tertiary aria-[current=location]:underline md:px-0"
+            >
+              {label}
+            </a>
+          ))}
+        </nav>
       </div>
     </header>
   );
