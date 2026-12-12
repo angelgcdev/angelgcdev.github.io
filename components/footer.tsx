@@ -29,10 +29,11 @@ export default function Footer() {
     >
       <div className="mx-auto max-w-[79rem] px-4 pt-16 sm:px-8 sm:pt-20 lg:px-12 lg:pt-24">
         <SectionTitle>Contacto</SectionTitle>
-        <p className="max-w-lg text-secondary sm:text-headline-md sm:leading-normal">
+        <p data-reveal="up" className="max-w-lg text-secondary sm:text-headline-md sm:leading-normal">
           ¿Tienes una oportunidad de desarrollo de software? Hablemos.
         </p>
         <a
+          data-reveal="up"
           href={whatsappLink}
           target="_blank"
           rel="noopener noreferrer"
@@ -42,7 +43,7 @@ export default function Footer() {
           Escríbeme por WhatsApp
           <ArrowUpRight size={15} aria-hidden="true" className="shrink-0" />
         </a>
-        <ul className="mt-6 flex flex-wrap gap-2 sm:gap-4">
+        <ul data-reveal="up" className="mt-6 flex flex-wrap gap-2 sm:gap-4">
           {socialLinks.map(({ href, label, logo }) => (
             <li key={label}>
               <a
@@ -67,7 +68,7 @@ export default function Footer() {
             <CvDownloadButton className={secondaryLinkClass} iconFirst />
           </li>
         </ul>
-        <p className="mt-12 py-6 text-secondary text-center">
+        <p data-reveal="up" className="mt-12 py-6 text-secondary text-center">
           © {new Date().getFullYear()} Luis Angel Gutierrez Cantuta
         </p>
       </div>

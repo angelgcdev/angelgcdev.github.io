@@ -1,0 +1,78 @@
+"use client";
+
+import { animate } from "motion/mini";
+import { useEffect } from "react";
+
+const offset = {
+  up: "translateY(20px)",
+  left: "translateX(-20px)",
+  right: "translateX(20px)",
+  skill: "translateY(16px) scale(.96)",
+};
+
+export default function ScrollReveal() {
+  useEffect(() => {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (reduced.matches || !("IntersectionObserver" in window)) return;
+
+    const items = document.querySelectorAll<HTMLElement>("[data-reveal]");
+    const active = new Map<HTMLElement, ReturnType<typeof animate>>();
+    const observer = new IntersectionObserver((entries) => {
+      const groups = new Map<Element, number>();
+      for (const entry of entries) {
+        const item = entry.target as HTMLElement;
+        if (entry.intersectionRatio < 0.15 || !item.hasAttribute("data-pending")) continue;
+
+        observer.unobserve(item);
+        delete item.dataset.pending;
+        if (item.tagName === "H2") item.dataset.revealed = "";
+        const group = item.parentElement!;
+        const index = groups.get(group) ?? 0;
+        groups.set(group, index + 1);
+        const direction = item.dataset.reveal as keyof typeof offset;
+        // Reveal skills in pairs so even a full grid starts within 400 ms.
+        const step = direction === "skill" ? Math.floor(index / 2) : index;
+        const delay = Math.min(step, 5) * 0.08;
+        const animation = animate(item, {
+          opacity: [0, 1],
+          transform: [offset[direction], "none"],
+        }, { duration: 0.48, delay, ease: "easeOut" });
+
+        active.set(item, animation);
+        animation.then(() => active.delete(item));
+      }
+    }, { threshold: 0.15 });
+
+    // Keep server-rendered content readable before hydration and without JS.
+    const pending = Array.from(items).filter((item) =>
+      item.getBoundingClientRect().bottom > 0 && !item.matches(":focus-within")
+    );
+    for (const item of pending) {
+      item.dataset.pending = "";
+      observer.observe(item);
+    }
+
+    function showFocused(event: FocusEvent) {
+      if (!(event.target instanceof Element)) return;
+      const item = event.target.closest<HTMLElement>("[data-reveal]");
+      if (!item) return;
+      observer.unobserve(item);
+      delete item.dataset.pending;
+      active.get(item)?.complete();
+    }
+
+    function finish() {
+      observer.disconnect();
+      for (const item of items) delete item.dataset.pending;
+      for (const animation of active.values()) animation.complete();
+      document.removeEventListener("focusin", showFocused);
+      reduced.removeEventListener("change", finish);
+    }
+
+    document.addEventListener("focusin", showFocused);
+    reduced.addEventListener("change", finish);
+    return finish;
+  }, []);
+
+  return null;
+}

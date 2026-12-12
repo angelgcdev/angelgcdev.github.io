@@ -44,7 +44,18 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  [data-revealed] > .mark::before {
+    animation: illuminate 480ms steps(1) both;
+  }
+
   .action::before {
     transition: clip-path 180ms steps(8);
   }
+}
+
+@keyframes illuminate {
+  0% { background: transparent; box-shadow: none; }
+  25% { background: currentColor; box-shadow: none; }
+  50% { box-shadow: 9px 0 currentColor; }
+  75% { box-shadow: 9px 0 #5eead466, 0 9px currentColor; }
 }

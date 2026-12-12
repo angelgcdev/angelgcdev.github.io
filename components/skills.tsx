@@ -24,7 +24,7 @@ export default function Skills() {
       <SectionTitle>Habilidades</SectionTitle>
       <ul className="grid grid-cols-2 gap-y-8 py-6 min-[420px]:grid-cols-4 lg:grid-cols-6">
         {skills.map(({ name, image, imageClass, icon: Icon, featured }) => (
-          <li key={name} className="flex flex-col items-center gap-4 p-2 text-center">
+          <li data-reveal="skill" key={name} className="flex flex-col items-center gap-4 p-2 text-center">
             <div className="grid size-[4.25rem] place-items-center bg-card sm:size-20">
               {image && <Image src={image} alt="" width={48} height={48} className={cn("size-8 object-contain", imageClass)} />}
               {Icon && <Icon aria-hidden="true" className="size-8 text-tertiary" />}

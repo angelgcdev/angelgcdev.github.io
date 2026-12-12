@@ -1,3 +1,4 @@
+import ScrollReveal from "@/components/scroll-reveal";
 import styles from "./background.module.css";
 import AboutMe from "@/components/about-me";
 import Experience from "@/components/experience";
@@ -14,6 +15,7 @@ export default function Home() {
       <a href="#content" className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-background focus:p-4">
         Saltar al contenido
       </a>
+      <ScrollReveal />
       <Header />
       <main id="content" className="overflow-x-clip">
         <div className="relative mx-auto max-w-[79rem] px-4 sm:px-8 lg:px-12">

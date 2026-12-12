@@ -9,7 +9,7 @@ export default function ProjectCard({
   project: { title, description, technologies, company, link, linkLabel, image, screenshots, notes, contribution },
 }: { project: Project }) {
   return (
-    <article className="flex min-w-0 flex-col bg-card transition-colors duration-200 hover:bg-[#233147] focus-within:bg-[#233147]">
+    <article data-reveal="up" className="flex min-w-0 flex-col bg-card transition-colors duration-200 hover:bg-[#233147] focus-within:bg-[#233147]">
       <div className="relative isolate aspect-[5/4]">
         <div className="absolute inset-4 overflow-hidden bg-background sm:inset-6">
           {screenshots ? <ProjectGallery screenshots={screenshots} /> : image ? (

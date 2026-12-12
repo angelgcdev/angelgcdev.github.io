@@ -20,6 +20,28 @@
   mask-image: radial-gradient(ellipse 50% 35% at 50% 65%, black 35%, transparent);
 }
 
+@media screen and (prefers-reduced-motion: no-preference) {
+  .background [data-reveal][data-pending]:not(:focus-within) {
+    opacity: 0;
+  }
+
+  .background :global(#home) > div {
+    animation: intro 500ms ease-out backwards;
+  }
+
+  .background :global(#home) > div:focus-within {
+    animation-duration: 0s;
+  }
+
+  .background :global(#home) > div:last-child {
+    animation-delay: 80ms;
+  }
+}
+
+@keyframes intro {
+  from { opacity: 0; transform: translateY(16px); }
+}
+
 @media (min-width: 48rem) {
   .background :global(#home)::before {
     mask-image:
