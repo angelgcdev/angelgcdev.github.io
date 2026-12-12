@@ -52,7 +52,7 @@ function ProjectSection({ id, title, projects }: { id: string; title: string; pr
   return (
     <section id={id} className="relative isolate scroll-mt-28 before:pointer-events-none before:absolute before:inset-x-[-12%] before:inset-y-[-4rem] before:-z-10 before:bg-[radial-gradient(ellipse_at_76%_27%,#15528350,transparent_47%),radial-gradient(ellipse_at_22%_70%,#112d6150,transparent_52%)] before:[mask-image:linear-gradient(transparent,black_16%,black_82%,transparent)]">
       <SectionTitle>{title}</SectionTitle>
-      <div className="grid gap-x-5 gap-y-10 sm:grid-cols-2 sm:pt-6 lg:grid-cols-3 lg:gap-x-2 lg:gap-y-12">
+      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-8 lg:grid-cols-3 lg:gap-10">
         {projects.map((project) => <ProjectCard key={project.title} project={project} />)}
       </div>
     </section>

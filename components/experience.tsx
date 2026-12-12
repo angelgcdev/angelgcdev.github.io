@@ -45,13 +45,13 @@ export default function Experience() {
   return (
     <section id="experience" className="scroll-mt-28">
       <SectionTitle>Experiencia</SectionTitle>
-      <ol className="space-y-5">
+      <ol className="space-y-4 sm:space-y-6">
         {experiences.map(({ period, title, description, technologies }) => (
-          <li key={title} className="grid gap-3 rounded-lg bg-card/50 p-5 sm:p-7 lg:grid-cols-[12rem_1fr]">
+          <li key={title} className="grid gap-4 rounded-lg bg-card/50 p-4 sm:p-6 lg:grid-cols-[12rem_1fr] lg:gap-6">
             <p className="font-semibold text-tertiary">{period}</p>
             <div>
               <h3 className="text-headline-md font-semibold tracking-tight">{title}</h3>
-              <div className="mt-3 max-w-3xl space-y-2 text-secondary">
+              <div className="mt-4 max-w-3xl space-y-2 text-secondary">
                 {description.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
               </div>
               {technologies && <p className="mt-4 text-tertiary">{technologies}</p>}

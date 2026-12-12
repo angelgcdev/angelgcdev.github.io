@@ -65,13 +65,13 @@ export default function Header() {
       ref={header}
       className="sticky top-0 z-30 bg-[#071022]/65 backdrop-blur-[3px]"
     >
-      <div className="relative mx-auto flex min-h-[4.5rem] max-w-[79rem] items-center justify-between gap-4 px-5 sm:px-8 lg:px-12">
+      <div className="relative mx-auto flex min-h-[4.5rem] max-w-[79rem] items-center justify-between gap-4 px-4 sm:px-8 lg:px-12">
         <a
           href="#home"
           aria-label="angelgcdev, inicio"
           aria-current={activeSection === "home" ? "location" : undefined}
           onClick={() => setMenuOpen(false)}
-          className="inline-flex min-h-11 shrink-0 items-center text-headline-md font-bold tracking-tight text-primary transition-colors hover:text-tertiary-container"
+          className="inline-flex min-h-12 shrink-0 items-center text-headline-md font-bold tracking-tight text-primary transition-colors hover:text-tertiary-container"
         >
           <span>angel<span className="font-[family-name:ui-monospace,monospace] text-tertiary">gcdev</span></span>
         </a>
@@ -81,7 +81,7 @@ export default function Header() {
           aria-expanded={menuOpen}
           aria-controls="site-nav"
           onClick={() => setMenuOpen(!menuOpen)}
-          className="inline-flex min-h-11 items-center gap-2 rounded-md bg-card/75 px-3 hover:bg-tertiary/15 md:hidden"
+          className="inline-flex min-h-12 items-center gap-2 rounded-md bg-card/75 px-4 hover:bg-tertiary/15 md:hidden"
         >
           {menuOpen ? (
             <X size={17} aria-hidden="true" />
@@ -99,7 +99,7 @@ export default function Header() {
               menuButton.current?.focus();
             }
           }}
-          className={`${menuOpen ? "flex" : "hidden"} absolute inset-x-0 top-full flex-col gap-1 bg-background p-5 md:static md:flex md:flex-row md:items-center md:gap-5 md:bg-transparent md:p-0 lg:gap-7`}
+          className={`${menuOpen ? "flex" : "hidden"} absolute inset-x-0 top-full flex-col gap-2 bg-background p-4 md:static md:flex md:flex-row md:items-center md:gap-4 md:bg-transparent md:p-0 lg:gap-6`}
         >
           {NAV_ITEMS.map(({ label, sectionId }) => (
             <a
@@ -109,7 +109,7 @@ export default function Header() {
                 activeSection === sectionId ? "location" : undefined
               }
               onClick={() => setMenuOpen(false)}
-              className="flex min-h-11 items-center px-2 text-secondary underline-offset-6 transition-colors hover:text-tertiary focus-visible:outline-2 focus-visible:outline-tertiary aria-[current=location]:text-tertiary aria-[current=location]:underline md:px-0"
+              className="flex min-h-12 items-center px-2 text-secondary underline-offset-6 transition-colors hover:text-tertiary focus-visible:outline-2 focus-visible:outline-tertiary aria-[current=location]:text-tertiary aria-[current=location]:underline md:px-0"
             >
               {label}
             </a>

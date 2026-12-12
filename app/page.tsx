@@ -12,14 +12,14 @@ export default function Home() {
   return (
     <div className="relative isolate bg-[#080f26]">
       <Starfield />
-      <a href="#content" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-background focus:p-3">
+      <a href="#content" className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-background focus:p-4">
         Saltar al contenido
       </a>
       <Header />
       <main id="content" className="overflow-x-clip">
-        <div className="relative mx-auto max-w-[79rem] px-5 sm:px-8 lg:px-12">
+        <div className="relative mx-auto max-w-[79rem] px-4 sm:px-8 lg:px-12">
           <Hero />
-          <div className="space-y-24 pb-24 sm:space-y-32 sm:pb-32">
+          <div className="grid grid-cols-1 gap-16 sm:gap-20 lg:gap-24">
             <Portfolio />
             <Experience />
             <PreviousProjects />

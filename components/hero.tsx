@@ -7,7 +7,7 @@ export default function Hero() {
     <section
       id="home"
       aria-labelledby="hero-title"
-      className="relative isolate grid scroll-mt-24 items-center gap-9 pb-12 pt-14 sm:pt-16 md:min-h-[33rem] md:grid-cols-[1.14fr_0.86fr] lg:min-h-[37rem] lg:gap-12"
+      className="relative isolate grid scroll-mt-24 items-center gap-8 pb-16 pt-12 sm:pb-20 sm:pt-16 md:min-h-[33rem] md:grid-cols-[1.14fr_0.86fr] lg:min-h-[37rem] lg:gap-12 lg:pb-24"
     >
       <div className="@container min-w-0">
         <p className="mb-4 font-semibold tracking-[0.12em] text-tertiary uppercase sm:mb-6">
@@ -24,10 +24,10 @@ export default function Hero() {
           Desarrollo aplicaciones web con PHP y Laravel. Actualmente colaboro
           en un sistema de gestión de ventas e inventario en Importadora Miranda.
         </p>
-        <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2">
+        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2">
           <a
             href="#portfolio"
-            className="inline-flex min-h-12 items-center gap-3 rounded-md bg-tertiary px-5 font-semibold text-background transition-colors hover:bg-[#a6fff9] active:bg-[#4bd9d2]"
+            className="inline-flex min-h-12 items-center gap-2 rounded-md bg-tertiary px-4 font-semibold text-background transition-colors hover:bg-[#a6fff9] active:bg-[#4bd9d2]"
           >
             Ver proyectos <ArrowDown size={16} aria-hidden="true" />
           </a>

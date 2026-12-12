@@ -5,7 +5,7 @@ export default function AboutMe() {
   return (
     <section
       id="aboutme"
-      className="grid scroll-mt-28 items-center gap-8 py-12 sm:py-16 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1fr)] lg:gap-20"
+      className="grid scroll-mt-28 items-center gap-8 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1fr)] lg:gap-16"
     >
       <div>
         <SectionTitle>Sobre mí</SectionTitle>
@@ -22,7 +22,7 @@ export default function AboutMe() {
           alt="Retrato de Luis Angel Gutierrez Cantuta con camisa y corbata"
           fill
           sizes="(max-width: 391px) calc(100vw - 40px), 352px"
-          className="object-contain object-bottom pt-4 sm:pt-5"
+          className="object-contain object-bottom pt-4 sm:pt-6"
         />
       </div>
     </section>

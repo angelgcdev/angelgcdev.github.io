@@ -34,7 +34,7 @@ export default function ProjectImagePreview({ src, alt, active = true, screensho
             sizes="(max-width: 639px) 85vw, (max-width: 1023px) 42vw, 325px"
             className="pointer-events-none object-contain"
           />
-          <span className="absolute top-2 right-2 inline-flex min-h-8 items-center gap-1.5 rounded-sm bg-background/95 px-2 font-semibold text-tertiary group-hover/preview:bg-tertiary group-hover/preview:text-background">
+          <span className="absolute top-2 right-2 inline-flex min-h-8 items-center gap-2 rounded-sm bg-background/95 px-2 font-semibold text-tertiary group-hover/preview:bg-tertiary group-hover/preview:text-background">
             {label}<Maximize2 size={14} aria-hidden="true" />
           </span>
         </button>
@@ -50,10 +50,10 @@ export default function ProjectImagePreview({ src, alt, active = true, screensho
             move(event.key === "ArrowLeft" ? -1 : 1);
           }}
         >
-          <div className="mb-2 flex min-h-11 shrink-0 items-center justify-between gap-3">
+          <div className="mb-2 flex min-h-12 shrink-0 items-center justify-between gap-4">
             <Dialog.Title className="pl-2 font-semibold">{preview.alt}</Dialog.Title>
             <Dialog.Close asChild>
-              <button type="button" aria-label="Cerrar vista previa" className="grid size-11 shrink-0 place-items-center rounded-sm text-tertiary hover:bg-tertiary/10 focus-visible:outline-2 focus-visible:outline-tertiary">
+              <button type="button" aria-label="Cerrar vista previa" className="grid size-12 shrink-0 place-items-center rounded-sm text-tertiary hover:bg-tertiary/10 focus-visible:outline-2 focus-visible:outline-tertiary">
                 <X size={22} aria-hidden="true" />
               </button>
             </Dialog.Close>
