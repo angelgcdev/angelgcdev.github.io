@@ -27,7 +27,7 @@ export default function Hero() {
         <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2">
           <a
             href="#portfolio"
-            className="inline-flex min-h-12 items-center gap-2 rounded-md bg-tertiary px-4 font-semibold text-background transition-colors hover:bg-[#a6fff9] active:bg-[#4bd9d2]"
+            className="inline-flex min-h-12 items-center gap-2 bg-tertiary px-4 font-semibold text-background transition-colors hover:bg-[#a6fff9] active:bg-[#4bd9d2]"
           >
             Ver proyectos <ArrowDown size={16} aria-hidden="true" />
           </a>

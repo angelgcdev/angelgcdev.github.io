@@ -81,7 +81,7 @@ export default function Header() {
           aria-expanded={menuOpen}
           aria-controls="site-nav"
           onClick={() => setMenuOpen(!menuOpen)}
-          className="inline-flex min-h-12 items-center gap-2 rounded-md bg-card/75 px-4 hover:bg-tertiary/15 md:hidden"
+          className="inline-flex min-h-12 items-center gap-2 bg-card/75 px-4 hover:bg-tertiary/15 md:hidden"
         >
           {menuOpen ? (
             <X size={17} aria-hidden="true" />

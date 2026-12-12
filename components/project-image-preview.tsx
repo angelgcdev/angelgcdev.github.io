@@ -34,7 +34,7 @@ export default function ProjectImagePreview({ src, alt, active = true, screensho
             sizes="(max-width: 639px) 85vw, (max-width: 1023px) 42vw, 325px"
             className="pointer-events-none object-contain"
           />
-          <span className="absolute top-2 right-2 inline-flex min-h-8 items-center gap-2 rounded-sm bg-background/95 px-2 font-semibold text-tertiary group-hover/preview:bg-tertiary group-hover/preview:text-background">
+          <span className="absolute top-2 right-2 inline-flex min-h-8 items-center gap-2 bg-background/95 px-2 font-semibold text-tertiary group-hover/preview:bg-tertiary group-hover/preview:text-background">
             {label}<Maximize2 size={14} aria-hidden="true" />
           </span>
         </button>
@@ -43,7 +43,7 @@ export default function ProjectImagePreview({ src, alt, active = true, screensho
         <Dialog.Overlay className="fixed inset-0 z-50 bg-black/85" />
         <Dialog.Content
           aria-describedby={undefined}
-          className="fixed top-1/2 left-1/2 z-50 flex h-[min(86dvh,54rem)] w-[calc(100%-1rem)] max-w-6xl -translate-1/2 flex-col rounded-md bg-background p-2 shadow-2xl sm:p-4"
+          className="fixed top-1/2 left-1/2 z-50 flex h-[min(86dvh,54rem)] w-[calc(100%-1rem)] max-w-6xl -translate-1/2 flex-col bg-background p-2 shadow-2xl sm:p-4"
           onKeyDown={(event) => {
             if (total < 2 || (event.key !== "ArrowLeft" && event.key !== "ArrowRight")) return;
             event.preventDefault();
@@ -53,7 +53,7 @@ export default function ProjectImagePreview({ src, alt, active = true, screensho
           <div className="mb-2 flex min-h-12 shrink-0 items-center justify-between gap-4">
             <Dialog.Title className="pl-2 font-semibold">{preview.alt}</Dialog.Title>
             <Dialog.Close asChild>
-              <button type="button" aria-label="Cerrar vista previa" className="grid size-12 shrink-0 place-items-center rounded-sm text-tertiary hover:bg-tertiary/10 focus-visible:outline-2 focus-visible:outline-tertiary">
+              <button type="button" aria-label="Cerrar vista previa" className="grid size-12 shrink-0 place-items-center text-tertiary hover:bg-tertiary/10 focus-visible:outline-2 focus-visible:outline-tertiary">
                 <X size={22} aria-hidden="true" />
               </button>
             </Dialog.Close>

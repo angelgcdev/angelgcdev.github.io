@@ -16,7 +16,7 @@ export default function AboutMe() {
           en automatización y soporte informático.
         </p>
       </div>
-      <div className="relative mx-auto aspect-[4/5] w-full max-w-[22rem] overflow-hidden rounded-2xl bg-linear-to-b from-[#30415c] to-[#233149] md:order-first md:mx-0">
+      <div className="relative mx-auto aspect-[4/5] w-full max-w-[22rem] overflow-hidden bg-linear-to-b from-[#30415c] to-[#233149] md:order-first md:mx-0">
         <Image
           src="/images/perfil-hero.webp"
           alt="Retrato de Luis Angel Gutierrez Cantuta con camisa y corbata"

@@ -47,7 +47,7 @@ export default function Experience() {
       <SectionTitle>Experiencia</SectionTitle>
       <ol className="space-y-4 sm:space-y-6">
         {experiences.map(({ period, title, description, technologies }) => (
-          <li key={title} className="grid gap-4 rounded-lg bg-card/50 p-4 sm:p-6 lg:grid-cols-[12rem_1fr] lg:gap-6">
+          <li key={title} className="grid gap-4 bg-card/50 p-4 sm:p-6 lg:grid-cols-[12rem_1fr] lg:gap-6">
             <p className="font-semibold text-tertiary">{period}</p>
             <div>
               <h3 className="text-headline-md font-semibold tracking-tight">{title}</h3>
