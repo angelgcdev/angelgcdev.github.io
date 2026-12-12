@@ -29,7 +29,7 @@ export default function Footer() {
     >
       <div className="mx-auto w-full max-w-[79rem] px-4 sm:px-8 lg:px-12">
         <SectionTitle>Contacto</SectionTitle>
-        <p data-reveal="up" className="max-w-lg text-secondary sm:text-headline-md sm:leading-normal">
+        <p data-reveal="up" className="max-w-lg text-secondary min-[641px]:text-headline-md min-[641px]:leading-normal">
           ¿Tienes una oportunidad de desarrollo de software? Hablemos.
         </p>
         <a

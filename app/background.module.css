@@ -4,6 +4,13 @@
     radial-gradient(ellipse 90% 65rem at 75% 0%, #1b3455, transparent);
 }
 
+@media (max-width: 640px) {
+  .background {
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+}
+
 .sections > * {
   scroll-margin-top: 4.5rem;
 }
