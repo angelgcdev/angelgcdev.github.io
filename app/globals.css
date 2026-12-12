@@ -124,8 +124,11 @@
   --animate-sky-glimmer: sky-glimmer var(--glimmer-duration, 11s) ease-in-out var(--glimmer-delay, 0s) infinite;
 
   @keyframes sky-glimmer {
-    0%, 10%, 43%, 100% { opacity: 0.2; }
-    24% { opacity: 0.9; }
+    0%, 34%, 72%, 100% { opacity: 0.34; }
+    16% { opacity: var(--glimmer-peak, 0.58); }
+    49% { opacity: 0.46; }
+    56% { opacity: 0.39; }
+    61% { opacity: 0.52; }
   }
 }
 
