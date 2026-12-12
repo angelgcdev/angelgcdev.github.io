@@ -1,11 +1,11 @@
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, ChevronDown } from "lucide-react";
 import Image from "next/image";
 import ProjectGallery from "@/components/project-gallery";
 import ProjectImagePreview from "@/components/project-image-preview";
 import type { Project } from "@/types/project";
 
 export default function ProjectCard({
-  project: { title, description, technologies, company, link, image, screenshots, notes },
+  project: { title, description, technologies, company, link, linkLabel, image, screenshots, notes, contribution },
 }: { project: Project }) {
   return (
     <article className="group relative flex min-w-0 flex-col bg-[linear-gradient(180deg,#17305b66,transparent_82%)] lg:[&:nth-child(3n+2)]:-translate-y-8 lg:[&:nth-child(3n+2)]:bg-[linear-gradient(170deg,#235283,#19375f99_48%,transparent_100%)]">
@@ -36,9 +36,31 @@ export default function ProjectCard({
             <li key={technology} className="bg-tertiary/8 px-2 py-1 text-xs text-tertiary">{technology}</li>
           ))}
         </ul>
+        {contribution && (
+          <details className="group/contribution mb-4 w-full border-y border-tertiary/25">
+            <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 px-2 text-sm font-semibold text-tertiary hover:bg-tertiary/10 focus-visible:outline-2 focus-visible:outline-tertiary [&::-webkit-details-marker]:hidden">
+              Ver mi aporte <span className="sr-only">en {title}</span>
+              <ChevronDown size={16} aria-hidden="true" className="group-open/contribution:rotate-180" />
+            </summary>
+            <dl className="space-y-3 px-2 pt-1 pb-4 text-sm leading-relaxed">
+              <div>
+                <dt className="font-semibold">Problema</dt>
+                <dd className="text-secondary">{contribution.challenge}</dd>
+              </div>
+              <div>
+                <dt className="font-semibold">Qué hice</dt>
+                <dd className="text-secondary">{contribution.work}</dd>
+              </div>
+              <div>
+                <dt className="font-semibold">Resultado</dt>
+                <dd className="text-secondary">{contribution.outcome}</dd>
+              </div>
+            </dl>
+          </details>
+        )}
         {link && (
           <a href={link} target="_blank" rel="noopener noreferrer" className="mt-auto inline-flex min-h-11 items-center gap-2 border border-tertiary/45 px-3 text-sm font-semibold transition-colors hover:border-tertiary hover:bg-tertiary/10 hover:text-tertiary">
-            {link.includes("github.com") ? "Ver código" : "Visitar"}
+            {linkLabel ?? (link.includes("github.com") ? "Ver código" : "Visitar")}
             <span className="sr-only"> de {title}</span>
             <ArrowUpRight size={16} aria-hidden="true" />
           </a>

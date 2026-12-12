@@ -4,7 +4,7 @@ import Footer from "@/components/footer";
 import Header from "@/components/header";
 import Hero from "@/components/hero";
 import Languages from "@/components/languages";
-import Portfolio from "@/components/portfolio";
+import Portfolio, { PreviousProjects } from "@/components/portfolio";
 import Skills from "@/components/skills";
 import Starfield from "@/components/starfield";
 
@@ -21,8 +21,9 @@ export default function Home() {
           <Hero />
           <div className="space-y-24 pb-24 sm:space-y-32 sm:pb-32">
             <Portfolio />
-            <AboutMe />
             <Experience />
+            <PreviousProjects />
+            <AboutMe />
             <Skills />
             <Languages />
           </div>

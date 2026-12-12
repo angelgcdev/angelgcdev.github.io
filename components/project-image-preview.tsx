@@ -11,6 +11,7 @@ export default function ProjectImagePreview({ src, alt, active = true, screensho
   const [current, setCurrent] = useState(index);
   const total = screenshots?.length || 1;
   const preview = screenshots?.[current] ?? { src, alt };
+  const label = total > 1 ? "Ver capturas" : "Ver captura";
 
   function move(offset: number) {
     setCurrent((position) => (position + offset + total) % total);
@@ -21,7 +22,7 @@ export default function ProjectImagePreview({ src, alt, active = true, screensho
       <Dialog.Trigger asChild>
         <button
           type="button"
-          aria-label={`Ampliar vista previa: ${alt}`}
+          aria-label={`${label}: ${alt}`}
           tabIndex={active ? undefined : -1}
           className="group/preview relative block size-full cursor-zoom-in outline-none focus-visible:ring-2 focus-visible:ring-tertiary focus-visible:ring-inset"
         >
@@ -33,8 +34,8 @@ export default function ProjectImagePreview({ src, alt, active = true, screensho
             sizes="(max-width: 639px) 85vw, (max-width: 1023px) 42vw, 325px"
             className="pointer-events-none object-contain"
           />
-          <span className="absolute top-2 right-2 grid size-8 place-items-center rounded-sm border border-tertiary/40 bg-background/90 text-tertiary group-hover/preview:bg-tertiary group-hover/preview:text-background">
-            <Maximize2 size={16} aria-hidden="true" />
+          <span className="absolute top-2 right-2 inline-flex min-h-8 items-center gap-1.5 rounded-sm border border-tertiary/40 bg-background/95 px-2 text-xs font-semibold text-tertiary group-hover/preview:bg-tertiary group-hover/preview:text-background">
+            {label}<Maximize2 size={14} aria-hidden="true" />
           </span>
         </button>
       </Dialog.Trigger>

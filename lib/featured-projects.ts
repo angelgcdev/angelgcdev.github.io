@@ -4,11 +4,17 @@ export const featuredProjects: readonly Project[] = [
   {
     title: "Sistema de ventas e inventario de Importadora Miranda",
     description:
-      "Implementé la reserva de stock para ventas pendientes de recojo y su cancelación automática al vencer. Desarrollé consultas de existencias por sucursal y almacén, diagnósticos de inventario con reportes PDF y mejoras en las APIs de ventas y productos.",
+      "Desarrollé la reserva de stock para ventas pendientes de recojo, consultas por sucursal y almacén, y diagnósticos de inventario con reportes PDF.",
     technologies: ["PHP", "Laravel 11", "APIs REST", "Git y GitHub"],
     image: "/proyects-images/miranda-ventas-inventario.webp",
     link: "https://www.importadoramiranda.com/login",
+    linkLabel: "Ver pantalla de acceso",
     notes: ["Acceso exclusivo para personal de la empresa", "Código privado"],
+    contribution: {
+      challenge: "Las ventas pendientes de recojo debían apartar mercancía para evitar que se ofreciera de nuevo.",
+      work: "En Laravel separé el stock físico, reservado y disponible. Implementé la cancelación automática de ventas vencidas y trabajé en las APIs de ventas y productos.",
+      outcome: "El sistema distingue las unidades que pueden venderse de las ya reservadas y libera la reserva cuando vence una venta pendiente.",
+    },
   },
   {
     title: "Shop de Importadora Miranda",
@@ -24,6 +30,11 @@ export const featuredProjects: readonly Project[] = [
       "Desarrollé una integración para el sistema de Importadora Miranda que verifica el stock, actualiza precios y da seguimiento a pedidos mediante un webhook.",
     technologies: ["PHP", "Laravel", "APIs REST", "Webhooks"],
     notes: ["Proyecto privado", "Próximamente en producción"],
+    contribution: {
+      challenge: "La tienda mayorista necesitaba consultar el inventario de Importadora Miranda y dar seguimiento a los pedidos.",
+      work: "Desarrollé endpoints en Laravel para consultar existencias y precios, verificar stock al finalizar la compra y comunicar cambios de estado mediante un webhook.",
+      outcome: "La integración permite consultar disponibilidad antes de confirmar un pedido y recibir actualizaciones para su seguimiento.",
+    },
     screenshots: [
       { src: "/proyects-images/el-carguero-tienda.webp", alt: "Tienda mayorista y carrito de El Carguero" },
       { src: "/proyects-images/el-carguero-acceso.webp", alt: "Inicio de sesión del panel de administración de El Carguero" },

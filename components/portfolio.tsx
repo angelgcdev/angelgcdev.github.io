@@ -3,8 +3,7 @@ import SectionTitle from "@/components/section-title";
 import { featuredProjects } from "@/lib/featured-projects";
 import type { Project } from "@/types/project";
 
-const projects: readonly Project[] = [
-  ...featuredProjects,
+const previousProjects: readonly Project[] = [
   {
     title:
       "Social Media Droid – Automatización de interacciones en TikTok y Facebook",
@@ -42,9 +41,17 @@ const projects: readonly Project[] = [
 ];
 
 export default function Portfolio() {
+  return <ProjectSection id="portfolio" title="Proyectos" projects={featuredProjects} />;
+}
+
+export function PreviousProjects() {
+  return <ProjectSection id="previous-projects" title="Proyectos anteriores" projects={previousProjects} />;
+}
+
+function ProjectSection({ id, title, projects }: { id: string; title: string; projects: readonly Project[] }) {
   return (
-    <section id="portfolio" className="relative isolate scroll-mt-28 before:pointer-events-none before:absolute before:inset-x-[-12%] before:inset-y-[-4rem] before:-z-10 before:bg-[radial-gradient(ellipse_at_76%_27%,#15528350,transparent_47%),radial-gradient(ellipse_at_22%_70%,#112d6150,transparent_52%)] before:[mask-image:linear-gradient(transparent,black_16%,black_82%,transparent)]">
-      <SectionTitle>Proyectos</SectionTitle>
+    <section id={id} className="relative isolate scroll-mt-28 before:pointer-events-none before:absolute before:inset-x-[-12%] before:inset-y-[-4rem] before:-z-10 before:bg-[radial-gradient(ellipse_at_76%_27%,#15528350,transparent_47%),radial-gradient(ellipse_at_22%_70%,#112d6150,transparent_52%)] before:[mask-image:linear-gradient(transparent,black_16%,black_82%,transparent)]">
+      <SectionTitle>{title}</SectionTitle>
       <div className="grid gap-x-5 gap-y-10 sm:grid-cols-2 sm:pt-6 lg:grid-cols-3 lg:gap-x-2 lg:gap-y-12">
         {projects.map((project) => <ProjectCard key={project.title} project={project} />)}
       </div>
