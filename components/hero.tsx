@@ -1,6 +1,6 @@
 import Image from "next/image";
-import { ArrowDown, Download } from "lucide-react";
-import { CV_DOWNLOAD_PATH } from "@/lib/navigation";
+import { ArrowDown } from "lucide-react";
+import { CvDownloadButton } from "@/components/cv/cv-download-button";
 
 export default function Hero() {
   return (
@@ -31,13 +31,9 @@ export default function Hero() {
           >
             Ver proyectos <ArrowDown size={16} aria-hidden="true" />
           </a>
-          <a
-            href={CV_DOWNLOAD_PATH}
-            download
+          <CvDownloadButton
             className="inline-flex min-h-12 items-center gap-2 font-semibold text-secondary underline decoration-secondary/45 underline-offset-4 transition-colors hover:text-tertiary"
-          >
-            Descargar CV <Download size={15} aria-hidden="true" />
-          </a>
+          />
         </div>
       </div>
       <div className="relative mx-auto aspect-[10/11] w-[86%] max-w-[23rem] overflow-hidden rounded-2xl bg-[#1b283f] md:w-full md:justify-self-end">

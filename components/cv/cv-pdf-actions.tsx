@@ -3,10 +3,10 @@
 import { BlobProvider } from "@react-pdf/renderer";
 import { ArrowUpRight, Download } from "lucide-react";
 import { useState } from "react";
+import { cvPdfFileName } from "@/lib/cv-presentation";
 import type { Cv } from "@/types/cv";
 import { CvPdf } from "./cv-pdf";
 
-const fileName = "CV-Luis-Angel-Gutierrez-Cantuta-SAAR.pdf";
 const actionClass = "inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-3 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tertiary";
 const secondaryActionClass = `${actionClass} border border-border bg-card text-foreground hover:text-tertiary`;
 
@@ -47,7 +47,7 @@ export default function PdfActions({ cv }: { cv: Cv }) {
             </a>
             <a
               href={url}
-              download={fileName}
+              download={cvPdfFileName}
               className={`${actionClass} bg-tertiary text-background hover:bg-tertiary-container`}
             >
               Descargar PDF <Download size={16} aria-hidden="true" />

@@ -1,7 +1,7 @@
-import { ArrowUpRight, Download } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
+import { CvDownloadButton } from "@/components/cv/cv-download-button";
 import SectionTitle from "@/components/section-title";
-import { CV_DOWNLOAD_PATH } from "@/lib/navigation";
 
 const socialLinks = [
   {
@@ -63,10 +63,7 @@ export default function Footer() {
             </li>
           ))}
           <li>
-            <a href={CV_DOWNLOAD_PATH} download className={secondaryLinkClass}>
-              <Download size={18} aria-hidden="true" />
-              Descargar CV
-            </a>
+            <CvDownloadButton className={secondaryLinkClass} iconFirst />
           </li>
         </ul>
         <p className="mt-12 py-6 text-secondary text-center">

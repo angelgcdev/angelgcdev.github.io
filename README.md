@@ -16,11 +16,11 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-## CV local para SAAR
+## CV para SAAR
 
 Inicia el servidor con `npm run dev -- --hostname 127.0.0.1` y abre [la vista previa del CV](http://127.0.0.1:3000/cv/saar). La página permite abrir y descargar el PDF en tamaño carta.
 
-El contenido de la vista y del PDF se edita en `.local/cv-saar.json`. Si el archivo falta en otro equipo, créalo siguiendo el esquema de `types/cv.ts`. Git ignora `.local/` y la ruta devuelve 404 en producción.
+Edita `lib/cv-saar.ts` para actualizar el contenido de la vista y del PDF. El botón **Descargar CV** del portafolio genera el PDF en el navegador al pulsarlo. La vista previa en `/cv/saar` está disponible en desarrollo.
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 

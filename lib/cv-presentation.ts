@@ -1,4 +1,5 @@
 export const cvPortraitPath = "/images/perfil-cv.png";
+export const cvPdfFileName = "CV-Luis-Angel-Gutierrez-Cantuta-SAAR.pdf";
 
 export const cvPortfolio = {
   href: "https://angelgcdev-github-io.vercel.app/",

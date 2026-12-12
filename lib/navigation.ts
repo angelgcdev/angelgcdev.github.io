@@ -10,5 +10,3 @@ export const NAV_ITEMS: NavItem[] = [
 ];
 
 export const SECTION_IDS = NAV_ITEMS.map((item) => item.sectionId);
-
-export const CV_DOWNLOAD_PATH = "/documentos/CV-ANGELGCDEV.pdf";

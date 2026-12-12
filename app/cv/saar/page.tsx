@@ -1,32 +1,18 @@
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
 import { ArrowLeft } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CvDownload } from "@/components/cv/cv-download";
 import { CvPreview } from "@/components/cv/cv-preview";
-import { cvSchema } from "@/types/cv";
+import { cvSaar } from "@/lib/cv-saar";
 
 export const metadata: Metadata = {
   title: "CV de Luis Angel Gutierrez Cantuta | SAAR",
   robots: { index: false, follow: false },
 };
 
-async function readLocalCv() {
-  try {
-    const file = await readFile(join(process.cwd(), ".local", "cv-saar.json"), "utf8");
-    const result = cvSchema.safeParse(JSON.parse(file));
-    return result.success ? result.data : null;
-  } catch {
-    return null;
-  }
-}
-
-export default async function SaarCvPage() {
+export default function SaarCvPage() {
   if (process.env.NODE_ENV !== "development") notFound();
-
-  const cv = await readLocalCv();
 
   return (
     <main className="min-h-screen bg-background px-3 py-5 text-foreground sm:px-6 sm:py-8">
@@ -39,18 +25,9 @@ export default async function SaarCvPage() {
             <ArrowLeft size={16} aria-hidden="true" />
             Volver al portafolio
           </Link>
-          {cv && <CvDownload cv={cv} />}
+          <CvDownload cv={cvSaar} />
         </div>
-        {cv ? (
-          <CvPreview cv={cv} />
-        ) : (
-          <div className="rounded-lg border border-border bg-card p-6 sm:p-10">
-            <h1 className="text-2xl font-semibold">El CV local no está disponible</h1>
-            <p className="mt-2 text-sm text-secondary">
-              Revisa que el archivo <code>.local/cv-saar.json</code> exista y tenga el formato indicado en el README.
-            </p>
-          </div>
-        )}
+        <CvPreview cv={cvSaar} />
       </div>
     </main>
   );
