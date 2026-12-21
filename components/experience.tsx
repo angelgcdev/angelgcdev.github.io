@@ -45,16 +45,16 @@ export default function Experience() {
   return (
     <section id="experience">
       <SectionTitle>Experiencia</SectionTitle>
-      <ol className="space-y-4 sm:space-y-6">
+      <ol className="space-y-10 sm:space-y-16">
         {experiences.map(({ period, title, description, technologies }) => (
-          <li data-reveal="left" key={title} className="grid gap-4 bg-card/50 p-4 sm:p-6 lg:grid-cols-[12rem_1fr] lg:gap-6">
-            <p className="font-semibold text-tertiary">{period}</p>
+          <li data-reveal="left" key={title} className="grid gap-3 lg:grid-cols-[17rem_1fr] lg:gap-8">
+            <p className="flex items-start gap-3 text-sm/6 font-medium text-tertiary tabular-nums before:mt-2 before:size-2 before:shrink-0 before:bg-current lg:pt-1">{period}</p>
             <div>
-              <h3 className="text-headline-md font-semibold tracking-tight">{title}</h3>
-              <div className="mt-4 max-w-3xl space-y-2 text-secondary">
+              <h3 className="text-xl sm:text-headline-md font-semibold tracking-tight">{title}</h3>
+              <div className="mt-4 max-w-3xl space-y-3 leading-relaxed text-secondary">
                 {description.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
               </div>
-              {technologies && <p className="mt-4 text-tertiary">{technologies}</p>}
+              {technologies && <p className="mt-4 text-sm/6 font-medium text-foreground/90">{technologies}</p>}
             </div>
           </li>
         ))}

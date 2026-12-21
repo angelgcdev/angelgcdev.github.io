@@ -52,8 +52,14 @@ function ProjectSection({ id, title, projects }: { id: string; title: string; pr
   return (
     <section id={id}>
       <SectionTitle>{title}</SectionTitle>
-      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-8 lg:grid-cols-3 lg:gap-10">
-        {projects.map((project) => <ProjectCard key={project.title} project={project} />)}
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
+        {projects.map((project, index) => (
+          <ProjectCard
+            key={project.title}
+            project={project}
+            featured={id === "portfolio" && index === 0}
+          />
+        ))}
       </div>
     </section>
   );

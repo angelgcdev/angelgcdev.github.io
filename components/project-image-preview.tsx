@@ -31,10 +31,10 @@ export default function ProjectImagePreview({ src, alt, active = true, screensho
             alt=""
             fill
             draggable={false}
-            sizes="(max-width: 639px) 85vw, (max-width: 1023px) 42vw, 325px"
+            sizes="(max-width: 1023px) 90vw, (max-width: 1264px) 46vw, 560px"
             className="pointer-events-none object-contain"
           />
-          <span className="absolute top-2 right-2 inline-flex min-h-8 items-center gap-2 bg-background/95 px-2 font-semibold text-tertiary group-hover/preview:bg-tertiary group-hover/preview:text-background">
+          <span className="absolute top-2 right-2 inline-flex min-h-8 items-center gap-2 bg-background/95 px-3 text-sm font-medium text-foreground transition-colors group-hover/preview:bg-tertiary group-hover/preview:text-background">
             {label}<Maximize2 size={14} aria-hidden="true" />
           </span>
         </button>

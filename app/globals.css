@@ -5,15 +5,15 @@
 
 :root,
 .dark {
-  --background: #0f172a;
+  --background: #101827;
   --foreground: #f8fafc;
-  --card: #1e293b;
+  --card: #1a2534;
   --card-foreground: #f8fafc;
   --popover: #131b2e;
   --popover-foreground: #dae2fd;
   --primary: #ffffff;
   --primary-foreground: #2b3137;
-  --secondary: #b0bed3;
+  --secondary: #b9c6d9;
   --secondary-foreground: #233143;
   --muted: #334155;
   --muted-foreground: #c5c6cb;
@@ -126,8 +126,7 @@
   position: absolute;
   inset: -25% -50%;
   background:
-    radial-gradient(ellipse 45% 48% at 54% 44%, rgb(20 184 166 / 30%), transparent),
-    radial-gradient(ellipse 38% 36% at 38% 60%, rgb(99 102 241 / 14%), transparent);
+    radial-gradient(ellipse 42% 46% at 50% 48%, rgb(94 234 212 / 10%), transparent);
 }
 
 @layer base {

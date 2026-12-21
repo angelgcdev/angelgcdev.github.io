@@ -8,24 +8,24 @@ export default function Hero() {
     <section
       id="home"
       aria-labelledby="hero-title"
-      className="relative isolate grid min-h-[calc(100svh-4.5rem)] content-center items-center gap-5 pt-6 pb-16 md:grid-cols-[1.14fr_0.86fr] md:gap-8 md:pt-12 md:pb-24 lg:gap-12"
+      className="relative isolate grid min-h-[calc(100svh-4.5rem)] content-center items-center gap-6 pt-8 pb-16 md:grid-cols-[1.14fr_0.86fr] md:gap-8 md:pt-12 md:pb-24 lg:gap-12"
     >
       <div className="@container min-w-0">
-        <p className="mb-4 font-semibold tracking-[0.12em] text-tertiary uppercase sm:mb-6">
+        <p className="mb-4 flex items-center gap-3 font-medium text-tertiary before:h-px before:w-8 before:bg-current sm:text-lg">
           Desarrollador de Software
         </p>
         <h1
           id="hero-title"
-          className="text-[clamp(2rem,11.5cqw,4.5rem)] leading-[1.02] font-bold tracking-[-0.06em]"
+          className="text-[clamp(2rem,11.25cqw,4.5rem)] leading-[1.06] font-semibold tracking-[-0.05em]"
         >
           Luis Angel
           <span className="block">Gutierrez Cantuta</span>
         </h1>
-        <p className="mt-6 max-w-[32rem] text-secondary">
+        <p className="mt-5 max-w-[33rem] leading-relaxed text-secondary sm:text-lg/8">
           Desarrollo aplicaciones web con PHP y Laravel. Actualmente colaboro
           en un sistema de gestión de ventas e inventario en Importadora Miranda.
         </p>
-        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2">
+        <div className="mt-7 flex flex-wrap items-center gap-x-4 max-[360px]:gap-x-2 max-[360px]:text-sm sm:gap-x-6 gap-y-2">
           <a
             href="#portfolio"
             className={`${pixels.action} inline-flex min-h-12 items-center gap-2 bg-tertiary px-4 font-semibold text-background transition-colors hover:bg-[#a6fff9] active:bg-[#4bd9d2]`}

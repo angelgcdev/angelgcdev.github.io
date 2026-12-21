@@ -3,12 +3,12 @@
 import { animate } from "motion/mini";
 import { useEffect } from "react";
 
-const threshold = 0.2;
+const threshold = 0.05;
 const offset = {
-  up: "translateY(32px)",
-  left: "translateX(-32px)",
-  right: "translateX(32px)",
-  skill: "translateY(24px) scale(.96)",
+  up: "translateY(12px)",
+  left: "translateX(-8px)",
+  right: "translateX(8px)",
+  skill: "translateY(8px)",
 };
 
 export default function ScrollReveal() {
@@ -35,11 +35,11 @@ export default function ScrollReveal() {
         // Grid columns vary with the viewport. Cells on the same row enter together.
         if (direction === "skill") skillRows.add(entry.boundingClientRect.top);
         const step = direction === "skill" ? skillRows.size - 1 : index;
-        const delay = Math.min(step, 5) * 0.12;
+        const delay = Math.min(step, 5) * 0.05;
         const animation = animate(item, {
           opacity: [0, 1],
           transform: [offset[direction], "none"],
-        }, { duration: 0.7, delay, ease: "easeOut" });
+        }, { duration: 0.32, delay, ease: "easeOut" });
 
         active.set(item, animation);
         animation.then(() => active.delete(item));

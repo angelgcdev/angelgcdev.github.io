@@ -2,6 +2,14 @@ import type { Project } from "@/types/project";
 
 export const featuredProjects: readonly Project[] = [
   {
+    title: "Shop de Importadora Miranda",
+    description: "Colaboré en el desarrollo del sitio de la tienda con Astro y Tailwind CSS.",
+    technologies: ["Astro", "Tailwind CSS"],
+    image: "/proyects-images/miranda-shop.webp",
+    link: "https://shop.importadoramiranda.com/",
+    notes: ["Proyecto privado"],
+  },
+  {
     title: "Sistema de ventas e inventario de Importadora Miranda",
     description:
       "Desarrollé la reserva de stock para ventas pendientes de recojo, consultas por sucursal y almacén, y diagnósticos de inventario con reportes PDF.",
@@ -15,14 +23,6 @@ export const featuredProjects: readonly Project[] = [
       work: "En Laravel separé el stock físico, reservado y disponible. Implementé la cancelación automática de ventas vencidas y trabajé en las APIs de ventas y productos.",
       outcome: "El sistema distingue las unidades que pueden venderse de las ya reservadas y libera la reserva cuando vence una venta pendiente.",
     },
-  },
-  {
-    title: "Shop de Importadora Miranda",
-    description: "Colaboré en el desarrollo del sitio de la tienda con Astro y Tailwind CSS.",
-    technologies: ["Astro", "Tailwind CSS"],
-    image: "/proyects-images/miranda-shop.webp",
-    link: "https://shop.importadoramiranda.com/",
-    notes: ["Proyecto privado"],
   },
   {
     title: "El Carguero",

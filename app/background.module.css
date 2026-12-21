@@ -1,12 +1,10 @@
 .background {
-  background:
-    url("/images/grain.svg") repeat,
-    radial-gradient(ellipse 90% 65rem at 75% 0%, #1b3455, transparent);
+  background: linear-gradient(#17253a, transparent 58rem);
 }
 
 @media (max-width: 640px) {
   .background {
-    font-size: 0.875rem;
+    font-size: 0.9375rem;
     line-height: 1.5;
   }
 }
@@ -23,7 +21,6 @@
 
 @media (min-width: 48rem) {
   .sections > :not(:global(#home)) {
-    min-height: 100svh;
     padding-block: 4rem;
   }
 }
@@ -50,7 +47,7 @@
   }
 
   .background :global(#home) > div {
-    animation: intro 700ms ease-out backwards;
+    animation: intro 400ms ease-out backwards;
   }
 
   .background :global(#home) > div:focus-within {
@@ -63,7 +60,7 @@
 }
 
 @keyframes intro {
-  from { opacity: 0; transform: translateY(32px); }
+  from { opacity: 0; transform: translateY(12px); }
 }
 
 @media (min-width: 48rem) {
